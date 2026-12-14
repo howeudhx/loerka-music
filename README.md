@@ -11,14 +11,15 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.7-arm64-v8a.apk`
+`beta/BitChord-1.6.8-arm64-v8a.apk`
 
-- version 1.6.7 (versionCode 104), arm64-v8a, minSdk 26, targetSdk 36
-- md5 `7e0fac1c518b5f3c284ec1ed9d870b5c`
-- size 48,225,147 bytes
-- quality upgrade fixed at the cause: the proof step aimed twelve seconds past the *live* position, so the mark moved away as the track played and a hi-res copy was never proven — it now aims at a fixed point, and an upgrade that cannot be proven still swaps nothing
-- scrolling finally drops detail: the app had a "feed is moving" signal that nothing fed, so every list scrolled at full detail. It is now fed by every page's scroll, and while it moves the top-edge blur falls back to a scrim and the playing bars hold still, both restored 140 ms after the list settles
-- keeps 1.6.6: bounded upgrade search and proof, no preparation screen, no always-on shimmer
+- version 1.6.8 (versionCode 105), arm64-v8a, minSdk 26, targetSdk 36
+- md5 `f3c7f43913348bb13102af45709e45a4`
+- size 48,225,155 bytes
+- the "Upgrading quality" badge can no longer stick: a lookup that never reported used to hold it up for the whole session. Every start now carries a 20 s budget that a 500 ms sweep enforces, and playback never waits on it
+- a warm phone keeps its fast panel: the window used to ask the display for nothing, which the platform answers by dropping to 60 Hz. The ordinary state now asks for the panel's fastest mode and opts out of the power trade; battery saver and Low Performance still lower it
+- heat pauses the background analyzer instead of the frames: the thermal status is live through `PowerManager.addThermalStatusListener` and nothing starts at MODERATE or above
+- keeps 1.6.7: fixed upgrade proof mark and scroll that drops detail while a list moves
 
 Download it, then allow install from unknown sources when the phone asks.
 
