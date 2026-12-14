@@ -11,23 +11,28 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.11-arm64-v8a.apk`
+`beta/BitChord-1.6.12-arm64-v8a.apk`
 
-- version 1.6.11 (versionCode 108), arm64-v8a, minSdk 26, targetSdk 36
-- size 48,241,539 bytes, md5 `0be602d862e3d1b79f2f59e36b873ca5`
-- **lyrics no longer pop in.** A row the list has only just composed used to
-  start at its finished opacity, so it appeared in a single frame. Every row now
-  enters from nothing over 280 ms with 5 dp of blur, and the panel's own arrival
-  starts from nothing too instead of being drawn once at full strength
-- rows fade at the edge of the frame on every scroll, in both directions, not
-  only while dragging; the edge maths is one index step per row instead of a
-  scan of the visible rows, and each row's blur effect is rebuilt only when its
-  whole-pixel radius changes
-- 1.6.10: in-order lyrics arrival with fade + motion blur, automatic efficiency
-  mode at 49 °C / SEVERE / 15% battery, still player backdrop, one spring at
-  507 ms for the deck and controls
+- version 1.6.12 (versionCode 109), arm64-v8a, minSdk 26, targetSdk 36
+- size 48,241,559 bytes, md5 `b2b9fdfec8c8ee1ed87be9777c96223d`
+- **lyrics bounce up into place.** A row rises 14 dp into its position on a
+  spring that overshoots slightly, fading in over the first part of the rise, so
+  a line is read as arriving rather than appearing. The work is a layer update,
+  not a recomposition, so it stays smooth with the list thrown quickly; the
+  scroll-edge fade is gone
+- **heat notice at 42 °C, and no choice past 45 °C.** From 42 °C the notice
+  explains the trade; at 45 °C it uses the "ความร้อนสะสม" text, keeps only
+  เปิด, and drops เพิกเฉย, "ไม่แจ้งเตือนอีกในวันนี้", back press and outside tap
+- **player backdrop arrives at once.** The panel opens on the track's own
+  dimmed palette colour instead of near-black, its first picture fades up over
+  320 ms instead of snapping, and track-to-track crossfade is 560 ms
+- **light mode is readable.** The glass tint is a cool off-white at 72 % rather
+  than near-white at 40 %, so bars and their edges show on a bright background
+- the terms gate is drawn as a white Material 3 sheet with an icon on the
+  accept button; launcher label on the home screen is "เลอค่า", the in-app name
+  stays English
 
-`beta/BitChord-1.6.10-arm64-v8a.apk` is the previous build.
+`beta/BitChord-1.6.11-arm64-v8a.apk` is the previous build.
 
 Download it, then allow install from unknown sources when the phone asks.
 
