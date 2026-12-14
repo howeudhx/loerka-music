@@ -11,16 +11,18 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.9-arm64-v8a.apk`
+`beta/BitChord-1.6.10-arm64-v8a.apk`
 
-- version 1.6.9 (versionCode 106), arm64-v8a, minSdk 26, targetSdk 36
-- size 48,241,535 bytes
-- a hot phone now says so: at 49 °C a Material 3 notice in red asks whether to open performance mode, with เปิด, เพิกเฉย and ไม่แจ้งเตือนอีกในวันนี้ (remembered as a date, asked again tomorrow)
-- the same notice comes at 15% battery; the panel is held at 60 Hz there
-- saying yes holds the panel at 85 Hz on a 120 Hz-or-faster display (60 Hz otherwise), stops the glass bars and their blur from processing while the player is open, and plays the player on one flat colour with no blur or drift
-- it turns itself off when the phone is back to 44 °C or cooler and the battery is above 15%; the mode lives in memory only, so a force-stop always returns the app to normal
-- also: turning high performance on skips the battery-restriction dialog when the app is already unrestricted
-- keeps 1.6.8: the "Upgrading quality" badge can no longer stick
+- version 1.6.10 (versionCode 107), arm64-v8a, minSdk 26, targetSdk 36
+- size 48,241,531 bytes, md5 `e0595ee78b0c762d61e9632f949f4dd9`
+- lyrics move like the player does: the line being sung lands first and the lines behind it follow, each coming in dimmed and softly blurred while it is still behind and sharp as it lands — the same coordinated fade and motion blur as the play/pause glyph
+- a track's lyrics arrive in that order, the whole panel in 500 ms, instead of all at once; reading by hand fades rows in and out at the edge of the frame instead of clipping them
+- efficiency mode switches itself on at 49 °C, at the platform's SEVERE status, or at 15% battery, without waiting for a tap; เพิกเฉย releases it for this episode and ไม่แจ้งเตือนอีกในวันนี้ for the rest of the day, and it releases itself at 44 °C
+- the player's background is a still flat colour: no drifting mesh, no full-screen blur
+- the lower deck and controls slide on one spring at the player's own pace (507 ms) instead of a 420 ms tween, so an interrupted slide continues from where it is
+- keeps 1.6.9: the red thermal notice, the 85/60 Hz lock and the effect cut; and 1.6.8's "Upgrading quality" fix
+
+`beta/BitChord-1.6.9-arm64-v8a.apk` is the previous build.
 
 Download it, then allow install from unknown sources when the phone asks.
 
