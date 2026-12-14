@@ -11,14 +11,14 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.6-arm64-v8a.apk`
+`beta/BitChord-1.6.7-arm64-v8a.apk`
 
-- version 1.6.6 (versionCode 103), arm64-v8a, minSdk 26, targetSdk 36
-- md5 `5653ea5757ec91b687f0967cf995bfc0`
-- size 48,225,151 bytes
-- upgrading quality no longer waits half a minute: the silent proof of a new stream is capped at 8 seconds and the earlier pending lookup at 2, so a copy that cannot be proven quickly is dropped and the track plays on unchanged
-- scrolling while a song plays redraws the page far less: the playing-bars animation stepped from 40 to 20 frames a second
-- keeps 1.6.5: no preparation screen after an update, lossless badge stops shimmering, upgrade search capped at 6 seconds
+- version 1.6.7 (versionCode 104), arm64-v8a, minSdk 26, targetSdk 36
+- md5 `7e0fac1c518b5f3c284ec1ed9d870b5c`
+- size 48,225,147 bytes
+- quality upgrade fixed at the cause: the proof step aimed twelve seconds past the *live* position, so the mark moved away as the track played and a hi-res copy was never proven — it now aims at a fixed point, and an upgrade that cannot be proven still swaps nothing
+- scrolling finally drops detail: the app had a "feed is moving" signal that nothing fed, so every list scrolled at full detail. It is now fed by every page's scroll, and while it moves the top-edge blur falls back to a scrim and the playing bars hold still, both restored 140 ms after the list settles
+- keeps 1.6.6: bounded upgrade search and proof, no preparation screen, no always-on shimmer
 
 Download it, then allow install from unknown sources when the phone asks.
 
