@@ -11,11 +11,12 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.1-arm64-v8a.apk`
+`beta/BitChord-1.6.2-arm64-v8a.apk`
 
-- version 1.6.1 (versionCode 98), arm64-v8a, minSdk 26, targetSdk 36
-- md5 `5117084dfbb6f9bb281b4f050cdb782d`
+- version 1.6.2 (versionCode 99), arm64-v8a, minSdk 26, targetSdk 36
+- md5 `a1518d03588cf1c32965106dbf9b6e9b`
 - size 48,225,155 bytes
+- liquid glass and blur now stay on while the player opens and closes
 
 Download it, then allow install from unknown sources when the phone asks.
 
