@@ -11,15 +11,16 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.8-arm64-v8a.apk`
+`beta/BitChord-1.6.9-arm64-v8a.apk`
 
-- version 1.6.8 (versionCode 105), arm64-v8a, minSdk 26, targetSdk 36
-- md5 `f3c7f43913348bb13102af45709e45a4`
-- size 48,225,155 bytes
-- the "Upgrading quality" badge can no longer stick: a lookup that never reported used to hold it up for the whole session. Every start now carries a 20 s budget that a 500 ms sweep enforces, and playback never waits on it
-- a warm phone keeps its fast panel: the window used to ask the display for nothing, which the platform answers by dropping to 60 Hz. The ordinary state now asks for the panel's fastest mode and opts out of the power trade; battery saver and Low Performance still lower it
-- heat pauses the background analyzer instead of the frames: the thermal status is live through `PowerManager.addThermalStatusListener` and nothing starts at MODERATE or above
-- keeps 1.6.7: fixed upgrade proof mark and scroll that drops detail while a list moves
+- version 1.6.9 (versionCode 106), arm64-v8a, minSdk 26, targetSdk 36
+- size 48,241,535 bytes
+- a hot phone now says so: at 49 °C a Material 3 notice in red asks whether to open performance mode, with เปิด, เพิกเฉย and ไม่แจ้งเตือนอีกในวันนี้ (remembered as a date, asked again tomorrow)
+- the same notice comes at 15% battery; the panel is held at 60 Hz there
+- saying yes holds the panel at 85 Hz on a 120 Hz-or-faster display (60 Hz otherwise), stops the glass bars and their blur from processing while the player is open, and plays the player on one flat colour with no blur or drift
+- it turns itself off when the phone is back to 44 °C or cooler and the battery is above 15%; the mode lives in memory only, so a force-stop always returns the app to normal
+- also: turning high performance on skips the battery-restriction dialog when the app is already unrestricted
+- keeps 1.6.8: the "Upgrading quality" badge can no longer stick
 
 Download it, then allow install from unknown sources when the phone asks.
 
