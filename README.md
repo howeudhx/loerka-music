@@ -11,15 +11,14 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.5-arm64-v8a.apk`
+`beta/BitChord-1.6.6-arm64-v8a.apk`
 
-- version 1.6.5 (versionCode 102), arm64-v8a, minSdk 26, targetSdk 36
-- md5 `afeb0223460b56dd95237d5f4d3483d4`
-- size 48,225,155 bytes
-- the setup screen that showed on every update or install is gone: preparation runs silently in the background
-- nothing in the app animates without pause any more, so the page stops redrawing (and re-blurring its glass) between touches
-- upgrading a track's audio quality answers within six seconds instead of waiting on the slowest source
-- keeps the 1.6.4 change: a warm phone keeps full frame rate, battery saver still lowers the canvas rate
+- version 1.6.6 (versionCode 103), arm64-v8a, minSdk 26, targetSdk 36
+- md5 `5653ea5757ec91b687f0967cf995bfc0`
+- size 48,225,151 bytes
+- upgrading quality no longer waits half a minute: the silent proof of a new stream is capped at 8 seconds and the earlier pending lookup at 2, so a copy that cannot be proven quickly is dropped and the track plays on unchanged
+- scrolling while a song plays redraws the page far less: the playing-bars animation stepped from 40 to 20 frames a second
+- keeps 1.6.5: no preparation screen after an update, lossless badge stops shimmering, upgrade search capped at 6 seconds
 
 Download it, then allow install from unknown sources when the phone asks.
 
