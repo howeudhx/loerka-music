@@ -11,21 +11,21 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.19-arm64-v8a.apk`
+`beta/BitChord-1.6.20-arm64-v8a.apk`
 
-- version 1.6.19 (versionCode 116), arm64-v8a, minSdk 26, targetSdk 36
-- size 48,635,656 bytes, md5 `73fa61e16aa543ef14320befc865bd8f`
-- **scroll motion blur, optimized and everywhere it belongs.** Lists lean
-  while you throw them — the blur is quantised to six steps with one cached
-  render effect per step, so a fling reuses a handful of effects instead of
-  building one per frame. Lists that cannot scroll do nothing, and a frame
-  where the speed has not crossed a step writes nothing
-- **it covers every browse page** — home, library, mixes, explore, search,
-  detail, history, replay, Spotify library, playlist reorder, the playlist
-  picker and the download manager. The player's lyrics and queue and the
-  settings pickers stay sharp, as they should
-- **it steps aside when the phone is saving itself.** The blur runs only at
-  full detail: the moment heat or low battery lowers the level, it is off
+- version 1.6.20 (versionCode 117), arm64-v8a, minSdk 26, targetSdk 36
+- **the scroll blur no longer stutters.** The old reading counted every row
+  that went past as a fixed hop, so the speed estimate jumped at each row
+  boundary and the radius flickered; it now reads true pixel movement and
+  averages it over the last few frames, and every blur effect is built once at
+  composition instead of mid-scroll
+- **it engages later and glides:** sharp through an ordinary scroll, the
+  softening begins past a brisk pace and reaches full at a hard fling, following
+  the hand down smoothly as the fling decays
+- still on every browse page — home, library, mixes, explore, search, detail,
+  history, replay, Spotify library, playlist reorder, the playlist picker and
+  the download manager — and still off in the player, the settings pickers, and
+  whenever heat or low battery lowers the detail level
 
 `beta/BitChord-1.6.16-arm64-v8a.apk` is the previous build.
 
