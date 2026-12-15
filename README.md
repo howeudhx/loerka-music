@@ -11,25 +11,23 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.13-arm64-v8a.apk`
+`beta/BitChord-1.6.19-arm64-v8a.apk`
 
-- version 1.6.13 (versionCode 110), arm64-v8a, minSdk 26, targetSdk 36
-- size 48,443,787 bytes, md5 `47147047b6a01a925a7334949073f7ee`
-- **the heat notice is a dark dashboard.** The heat sentence reads first, then
-  the trade the mode makes as three ranked rows with the effect of each stated
-  plainly — clip artwork stops, the player goes one colour, backdrop blur is
-  off — then one red action: "ยอมรับและเปิดโหมดประหยัดความร้อน"
-- **the notice states the phone.** A status line shows the reading
-  (`42.3 °C · แบตเตอรี่ 38%`), `กำลังอ่านอุณหภูมิ…` before the first battery
-  tick, and `โหมดประหยัดความร้อนเปิดอยู่` once the mode is on. It names the
-  hold: 85Hz on a 120Hz panel, 60Hz when the panel is 60Hz or the battery is low
-- เพิกเฉย and ไม่แจ้งเตือนอีกในวันนี้ sit under the action, with the way back
-  written out: everything returns to normal when the app is closed. Past 45 °C
-  both are dropped, as before
-- the red action takes keyboard and remote focus, and the sheet's entrance is
-  skipped when animations are switched off
+- version 1.6.19 (versionCode 116), arm64-v8a, minSdk 26, targetSdk 36
+- size 48,635,656 bytes, md5 `73fa61e16aa543ef14320befc865bd8f`
+- **scroll motion blur, optimized and everywhere it belongs.** Lists lean
+  while you throw them — the blur is quantised to six steps with one cached
+  render effect per step, so a fling reuses a handful of effects instead of
+  building one per frame. Lists that cannot scroll do nothing, and a frame
+  where the speed has not crossed a step writes nothing
+- **it covers every browse page** — home, library, mixes, explore, search,
+  detail, history, replay, Spotify library, playlist reorder, the playlist
+  picker and the download manager. The player's lyrics and queue and the
+  settings pickers stay sharp, as they should
+- **it steps aside when the phone is saving itself.** The blur runs only at
+  full detail: the moment heat or low battery lowers the level, it is off
 
-`beta/BitChord-1.6.12-arm64-v8a.apk` is the previous build.
+`beta/BitChord-1.6.16-arm64-v8a.apk` is the previous build.
 
 Download it, then allow install from unknown sources when the phone asks.
 
