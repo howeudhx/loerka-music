@@ -11,30 +11,25 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.23-arm64-v8a.apk`
+`beta/BitChord-1.6.24-arm64-v8a.apk`
 
-- version 1.6.23 (versionCode 120), arm64-v8a, minSdk 26, targetSdk 36
-- **web shell routes:** every page route is registered explicitly, so Settings,
-  Discord, Listen Together, Spotify, Debug, Extension and Browse open real
-  pages instead of a 404
-- **Discord settings:** the Discord row always appears under Account &
-  Integrations and links to `/settings/discord` from any browser; the Presence
-  section explains when the extension is missing
-- **accessibility:** decorative integration and download icons are hidden from
-  screen readers, and the inline Extension link is underlined
-- **motion blur in settings:** on/off switch and a 10–100 % strength slider
-  under Performance, saved and applied to the browse lists
-- **Liquid Glass tuning:** Default / Performance / Quality / Custom profiles in
-  Performance settings with sampling, refraction, depth and dispersion knobs
-- **lyrics:** a four-line window (adjustable 2–8) with fades, the current line
-  larger and the rest slightly smaller
-- **large screens (16-inch class and up):** the floating player and tab bars
-  widen from 440 dp to 720 dp, Home shelf cards grow half again as large, and
-  in the landscape player the transport now sits directly under the album art
-  (phone-sized windows are unchanged)
-- **landscape player:** capped at 1600 dp
+- version 1.6.24 (versionCode 121), arm64-v8a, minSdk 26, targetSdk 36
+- **heat notice (Thermal Guard):** dark `#101216` dashboard sheet with 20 dp
+  corners, one red action (`#FF5A4E`), ranked rows naming each trade-off,
+  live reading / loading / mode-on status line, and the restore note raised to
+  AA contrast
+- **Liquid Glass restored to 1.6.20 behaviour:** on/off plus the Performance
+  switch; tuning profiles removed
+- **motion blur:** speed-scaled vertical smear on browse lists (max 3 dp,
+  starts at 700 px/s), off in the player, settings and reduced motion
+- **lyrics:** defaults to 7 lines, slider 2–30 (30 = all lines), applied on
+  large screens only; phones show all lines
+- **large-screen landscape player:** keeps the track title, scrubber and
+  volume bar
+- **web shell:** explicit route table for every page, Discord settings reachable
+  from any browser, accessibility labels on decorative icons
 
-`beta/BitChord-1.6.22-arm64-v8a.apk` is the previous build.
+`beta/BitChord-1.6.23-arm64-v8a.apk` is the previous build.
 
 Download it, then allow install from unknown sources when the phone asks.
 
