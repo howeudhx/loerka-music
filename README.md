@@ -16,7 +16,7 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 - version 1.6.28 (versionCode 125), arm64-v8a, minSdk 26, targetSdk 36
 - built from the current source with the Thai lyrics spacing, slimmer music
   bar, guarded Search navigation and refresh-rate motion blur fixes;
-  versionCode 125 installs over 1.6.26 (versionCode 123)
+  versionCode 125 installs over 1.6.25 (versionCode 124)
 - **Thai lyrics spacing:** line height and line spacing tightened for Thai in
   both the full Lyrics page and the album/player lyrics view
 - **slimmer music bar:** bottom tab bar, glass navigation accessory and
@@ -48,7 +48,7 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 - **web shell:** explicit route table for every page, Discord settings reachable
   from any browser, accessibility labels on decorative icons
 
-`beta/BitChord-1.6.26-arm64-v8a.apk` is the previous build.
+`beta/BitChord-1.6.25-arm64-v8a.apk` is the previous build.
 
 Download it, then allow install from unknown sources when the phone asks.
 
