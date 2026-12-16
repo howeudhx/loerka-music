@@ -11,9 +11,12 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.25-arm64-v8a.apk`
+`beta/BitChord-1.6.26-arm64-v8a.apk`
 
-- version 1.6.25 (versionCode 122), arm64-v8a, minSdk 26, targetSdk 36
+- version 1.6.26 (versionCode 123), arm64-v8a, minSdk 26, targetSdk 36
+- rebuild of 1.6.25 with the search de-duplication helpers (`SearchDedupe`)
+  actually compiled into the APK: suggestion and typeahead rows are filtered
+  before reaching the list, so typing in Search no longer bounces/crashes
 - **search crash fixed:** suggestion and typeahead results are de-duplicated
   before reaching the list and the suggestion panel is one keyed item instead
   of duplicate-keyed rows, so typing in Search no longer bounces/crashes the app
