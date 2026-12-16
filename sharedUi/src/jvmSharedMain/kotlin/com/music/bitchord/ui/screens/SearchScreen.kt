@@ -100,6 +100,16 @@ import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.components.songListSkeleton
 import java.util.Locale
 
+/** Stable LazyColumn key for a search result row, unique across sections. */
+fun searchRowKey(sectionIndex: Int, index: Int, row: SearchResult): String {
+    val prefix = "s$sectionIndex"
+    return when (row) {
+        is SearchResult.TopTrack -> "$prefix:top_${row.song.videoId}_$index"
+        is SearchResult.Track -> "$prefix:track_${row.song.videoId}_$index"
+        is SearchResult.Browse -> "$prefix:browse_${row.item.browseId}_$index"
+    }
+}
+
 @Composable
 fun SearchScreen(
     query: String,
@@ -189,8 +199,8 @@ fun SearchScreen(
     LaunchedEffect(focusRequested) {
         if (focusRequested && showField) {
             withFrameNanos { }
-            runCatching { focusRequester.requestFocus() }
-            keyboardController?.show()
+            val focused = runCatching { focusRequester.requestFocus() }.isSuccess
+            if (focused) runCatching { keyboardController?.show() }
             onFocusHandled()
         }
     }
@@ -198,7 +208,9 @@ fun SearchScreen(
     // new request so choosing a recent search cannot inherit the history's
     // previous scroll position (or a previous result page's position).
     LaunchedEffect(scrollResetTrigger) {
-        if (scrollResetTrigger > 0) listState.scrollToItem(0)
+        if (scrollResetTrigger > 0 && listState.layoutInfo.totalItemsCount > 0) {
+            runCatching { listState.scrollToItem(0) }
+        }
     }
     // A non-empty suggestion list means the field is mid-edit — see
     // MainViewModel.suggestions. Nothing below it is worth showing while it is
@@ -395,9 +407,9 @@ fun SearchScreen(
                             }
                         }
                     }
-                    searchSections(results.data, filter).forEach { section ->
+                    searchSections(results.data, filter).forEachIndexed { sectionIndex, section ->
                         section.title?.let { title ->
-                            item(key = "search-section:$title") {
+                            item(key = "search-section:$sectionIndex:$title") {
                                 Text(
                                     text = title,
                                     modifier = Modifier.padding(
@@ -413,13 +425,7 @@ fun SearchScreen(
                         }
                         itemsIndexed(
                             items = section.rows,
-                            key = { index, row ->
-                                when (row) {
-                                    is SearchResult.TopTrack -> "top_${row.song.videoId}_$index"
-                                    is SearchResult.Track -> "track_${row.song.videoId}_$index"
-                                    is SearchResult.Browse -> "browse_${row.item.browseId}_$index"
-                                }
-                            },
+                            key = { index, row -> searchRowKey(sectionIndex, index, row) },
                         ) { index, row ->
                             when (row) {
                                 is SearchResult.TopTrack -> Unit

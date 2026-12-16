@@ -4284,8 +4284,8 @@ private fun BitChordApp(
                                     // effect; wait for it to attach before asking for
                                     // focus, and never let a missing node crash the app.
                                     withFrameNanos { }
-                                    runCatching { searchFieldFocus.requestFocus() }
-                                    keyboard?.show()
+                                    val focused = runCatching { searchFieldFocus.requestFocus() }.isSuccess
+                                    if (focused) runCatching { keyboard?.show() }
                                     searchFocusRequested = false
                                 }
                             }

@@ -408,7 +408,7 @@ private fun BottomBarItem(
                 }
                 onClick()
             }
-            .padding(vertical = TAB_VERTICAL_PADDING),
+            .padding(vertical = 8.dp),
     ) {
         Icon(
             imageVector = tab.icon,
@@ -420,14 +420,6 @@ private fun BottomBarItem(
                     scaleX = scale
                     scaleY = scale
                 },
-        )
-        Spacer(Modifier.height(TAB_ICON_LABEL_GAP))
-        Text(
-            text = tab.label,
-            style = tabLabelStyle(),
-            color = tint,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }
