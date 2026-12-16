@@ -257,6 +257,7 @@ private val GLOW_RADIUS = 6.dp
  * padding and row spacing.
  */
 private val GLOW_ROOM = 10.dp
+private val GLOW_ROOM_VERTICAL = 2.dp
 
 /** Applies group alpha while leaving [outset] available for draw overflow. */
 private fun Modifier.alphaLayerWithOutset(alpha: () -> Float, outset: Dp): Modifier = drawWithCache {
@@ -995,7 +996,11 @@ private fun SweptLyricLine(
     // one-line strip above the scrubber, where there is no glow to make room
     // for and nothing paying the space back, it just left the line sitting in
     // a pocket of air with the chevron pushed off it.
-    val room = if (glowRoom > 0.dp) Modifier.padding(glowRoom) else Modifier
+    val room = if (glowRoom > 0.dp) {
+        Modifier.padding(horizontal = glowRoom, vertical = GLOW_ROOM_VERTICAL)
+    } else {
+        Modifier
+    }
 
     // Sits outside [room] and outside the sweep, so what it moves is the
     // finished picture of the word — dim tail, lit head and all — rather than
@@ -2492,14 +2497,14 @@ internal fun LyricsPanel(
                 val style = if (isSynced) {
                     MaterialTheme.typography.headlineLarge.copy(
                         fontSize = 34.sp,
-                        lineHeight = 38.sp,
+                        lineHeight = 36.sp,
                         fontWeight = FontWeight.ExtraBold,
                         textAlign = if (alignEnd) TextAlign.End else TextAlign.Start,
                     )
                 } else {
                     MaterialTheme.typography.headlineMedium.copy(
                         fontSize = 30.sp,
-                        lineHeight = 35.sp,
+                        lineHeight = 32.sp,
                         fontWeight = FontWeight.ExtraBold,
                         textAlign = if (alignEnd) TextAlign.End else TextAlign.Start,
                     )
@@ -2777,7 +2782,7 @@ internal fun LyricsPanel(
                                 .revealBelow(subReveal.progress)
                                 // Tucked up into the lead's glow inset so the
                                 // pair reads as one line in two scripts.
-                                .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = GLOW_ROOM)
+                                .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = GLOW_ROOM_VERTICAL)
                                 .offset(y = -SUB_LYRIC_TUCK)
                                 .graphicsLayer { alpha = SUB_LYRIC_ALPHA },
                         )
@@ -2813,7 +2818,7 @@ internal fun LyricsPanel(
                                     // No top inset: the lead's own bottom room is
                                     // the gap, which leaves the two voices closer
                                     // to each other than to the rows either side.
-                                    .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = GLOW_ROOM)
+                                    .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = GLOW_ROOM_VERTICAL)
                                     .graphicsLayer { alpha = BACKING_ALPHA },
                             )
                             sub?.background
@@ -2838,7 +2843,7 @@ internal fun LyricsPanel(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .revealBelow(subReveal.progress)
-                                            .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = GLOW_ROOM)
+                                            .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = GLOW_ROOM_VERTICAL)
                                             .offset(y = -SUB_LYRIC_TUCK)
                                             .graphicsLayer { alpha = BACKING_ALPHA * SUB_LYRIC_ALPHA },
                                     )
@@ -2967,7 +2972,10 @@ private fun PanelVoice(
             style = lyricStyle,
             color = Color.White.copy(alpha = lit),
             onTextLayout = { layout = it },
-            modifier = modifier.lyricParticles(layout, translationProgress, room).padding(room),
+            modifier = modifier.lyricParticles(layout, translationProgress, room).padding(
+                horizontal = room,
+                vertical = if (room > 0.dp) GLOW_ROOM_VERTICAL else 0.dp,
+            ),
         )
     }
 }

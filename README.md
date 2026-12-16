@@ -19,8 +19,8 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
   versionCode 125 installs over 1.6.25 (versionCode 124)
 - **Thai lyrics spacing:** line height and line spacing tightened for Thai in
   both the full Lyrics page and the album/player lyrics view
-- **slimmer music bar:** bottom tab bar, glass navigation accessory and
-  mini-player reduced in height
+- **slimmer music bar:** bottom tab bar and glass navigation tabs are now
+  icon-only (labels removed), and the bars and mini-player are reduced in height
 - **Search navigation fixed:** pressing Search from the bar no longer crashes
   (focus requests wait for the field and are guarded)
 - **motion blur on by default:** strength follows the display refresh rate —
