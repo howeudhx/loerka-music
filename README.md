@@ -11,12 +11,20 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.26-arm64-v8a.apk`
+`beta/BitChord-1.6.28-arm64-v8a.apk`
 
-- version 1.6.26 (versionCode 123), arm64-v8a, minSdk 26, targetSdk 36
-- rebuild of 1.6.25 with the search de-duplication helpers (`SearchDedupe`)
-  actually compiled into the APK: suggestion and typeahead rows are filtered
-  before reaching the list, so typing in Search no longer bounces/crashes
+- version 1.6.28 (versionCode 125), arm64-v8a, minSdk 26, targetSdk 36
+- same fix set as 1.6.25 (Thai lyrics spacing, slimmer music bar, guarded
+  Search navigation, refresh-rate motion blur) rebuilt as 1.6.28 so it
+  installs over 1.6.26
+- **Thai lyrics spacing:** line height and line spacing tightened for Thai in
+  both the full Lyrics page and the album/player lyrics view
+- **slimmer music bar:** bottom tab bar, glass navigation accessory and
+  mini-player reduced in height
+- **Search navigation fixed:** pressing Search from the bar no longer crashes
+  (focus requests wait for the field and are guarded)
+- **motion blur on by default:** strength follows the display refresh rate —
+  60 Hz 30%, 80–90 Hz 20%, 120 Hz and up 10% — and updates when the rate changes
 - **search crash fixed:** suggestion and typeahead results are de-duplicated
   before reaching the list and the suggestion panel is one keyed item instead
   of duplicate-keyed rows, so typing in Search no longer bounces/crashes the app
