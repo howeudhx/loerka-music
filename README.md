@@ -11,23 +11,23 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.20-arm64-v8a.apk`
+`beta/BitChord-1.6.21-arm64-v8a.apk`
 
-- version 1.6.20 (versionCode 117), arm64-v8a, minSdk 26, targetSdk 36
-- **the scroll blur no longer stutters.** The old reading counted every row
-  that went past as a fixed hop, so the speed estimate jumped at each row
-  boundary and the radius flickered; it now reads true pixel movement and
-  averages it over the last few frames, and every blur effect is built once at
-  composition instead of mid-scroll
-- **it engages later and glides:** sharp through an ordinary scroll, the
-  softening begins past a brisk pace and reaches full at a hard fling, following
-  the hand down smoothly as the fling decays
-- still on every browse page — home, library, mixes, explore, search, detail,
-  history, replay, Spotify library, playlist reorder, the playlist picker and
-  the download manager — and still off in the player, the settings pickers, and
-  whenever heat or low battery lowers the detail level
+- version 1.6.21 (versionCode 118), arm64-v8a, minSdk 26, targetSdk 36
+- **defaults:** unfocused-lyrics blur and hide status bar in the player are
+  both on out of the box
+- **nerd stats moved:** they now sit directly above the play/pause row in the
+  player (portrait, landscape and fullscreen), like Apple Music's quality line,
+  instead of over the sleeve
+- **quality badge:** shown as an icon only — Lossless, Hi-Res Lossless, Dolby
+  Atmos and High Quality each have their own glyph, with the label kept for
+  accessibility
+- **Thai font:** Google Sans Regular/Medium/SemiBold/Bold (same weight steps
+  as SF Pro), set as the default Thai face in the player/lyrics and the HTML
+  environment page
+- **scroll motion blur removed** from every browse page at 100%
 
-`beta/BitChord-1.6.16-arm64-v8a.apk` is the previous build.
+`beta/BitChord-1.6.20-arm64-v8a.apk` is the previous build.
 
 Download it, then allow install from unknown sources when the phone asks.
 
