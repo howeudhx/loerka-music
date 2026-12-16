@@ -11,9 +11,17 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.24-arm64-v8a.apk`
+`beta/BitChord-1.6.25-arm64-v8a.apk`
 
-- version 1.6.24 (versionCode 121), arm64-v8a, minSdk 26, targetSdk 36
+- version 1.6.25 (versionCode 122), arm64-v8a, minSdk 26, targetSdk 36
+- **search crash fixed:** suggestion and typeahead results are de-duplicated
+  before reaching the list and the suggestion panel is one keyed item instead
+  of duplicate-keyed rows, so typing in Search no longer bounces/crashes the app
+- **Search page Liquid Glass:** suggestion panel, Top result and Clear button,
+  filters and the clear control use the glass surface (with the solid fallback
+  when glass is turned off)
+- **Thai fonts held app-wide:** the primary font falls back to the bundled Thai
+  face on Android 10+ so Thai text no longer drops to the system font
 - **heat notice (Thermal Guard):** dark `#101216` dashboard sheet with 20 dp
   corners, one red action (`#FF5A4E`), ranked rows naming each trade-off,
   live reading / loading / mode-on status line, and the restore note raised to
@@ -29,7 +37,7 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 - **web shell:** explicit route table for every page, Discord settings reachable
   from any browser, accessibility labels on decorative icons
 
-`beta/BitChord-1.6.23-arm64-v8a.apk` is the previous build.
+`beta/BitChord-1.6.24-arm64-v8a.apk` is the previous build.
 
 Download it, then allow install from unknown sources when the phone asks.
 
