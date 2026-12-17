@@ -650,11 +650,11 @@ object AppSettings {
     /** Show the tab labels under the bottom-bar icons. */
     val bottomBarLabels = MutableStateFlow(true)
 
-    /** Bottom bar thickness scale, 0.8..1.5 (default 0.8). */
-    val bottomBarScale = MutableStateFlow(0.8f)
+    /** Bottom bar thickness scale, 0.8..1.5 (default 1.0, the 1.6.20 bar). */
+    val bottomBarScale = MutableStateFlow(1.0f)
 
-    /** Player (mini player) bar thickness scale, 0.8..1.5 (default 1.1). */
-    val miniPlayerScale = MutableStateFlow(1.1f)
+    /** Player (mini player) bar thickness scale, 0.8..1.5 (default 1.0, the 1.6.20 bar). */
+    val miniPlayerScale = MutableStateFlow(1.0f)
 
     /**
      * The face Thai text in the player and lyrics is set in, and the face Latin
@@ -1273,8 +1273,8 @@ object AppSettings {
         lyricsThaiSpacing.value = prefs.getFloat(KEY_LYRICS_THAI_SPACING, 0f).coerceIn(0f, 1f)
         lyricsLatinSpacing.value = prefs.getFloat(KEY_LYRICS_LATIN_SPACING, 1f).coerceIn(0f, 1f)
         bottomBarLabels.value = prefs.getBoolean(KEY_BOTTOM_BAR_LABELS, true)
-        bottomBarScale.value = prefs.getFloat(KEY_BOTTOM_BAR_SCALE, 0.8f).coerceIn(0.8f, 1.5f)
-        miniPlayerScale.value = prefs.getFloat(KEY_MINI_PLAYER_SCALE, 1.1f).coerceIn(0.8f, 1.5f)
+        bottomBarScale.value = prefs.getFloat(KEY_BOTTOM_BAR_SCALE, 1.0f).coerceIn(0.8f, 1.5f)
+        miniPlayerScale.value = prefs.getFloat(KEY_MINI_PLAYER_SCALE, 1.0f).coerceIn(0.8f, 1.5f)
         thaiFont.value = prefs.getString(KEY_THAI_FONT, PlayerFontId.NOTO_SANS_THAI)
             ?: PlayerFontId.NOTO_SANS_THAI
         latinFont.value = prefs.getString(KEY_LATIN_FONT, PlayerFontId.THEME)
