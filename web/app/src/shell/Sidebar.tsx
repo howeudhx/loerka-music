@@ -1,6 +1,6 @@
-import { ArrowUpRight, ListMusic, Menu, Settings } from 'lucide-react';
-import { useRef } from 'react';
-import { useLocation } from 'react-router';
+import { ArrowUpRight, ListMusic, Menu, Search, Settings } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { MdOutlineExtension } from 'react-icons/md';
 import { PrefetchLink, PrefetchNavLink } from '@/components/PrefetchLink';
 import { LogoMark } from '@/components/icons/LogoMark';
@@ -137,6 +137,40 @@ function SpotifyNav({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
+function SidebarSearch({ onNavigate }: { onNavigate: () => void }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+  useEffect(() => {
+    if (location.pathname === SEARCH_PATH) setQuery(new URLSearchParams(location.search).get('q') ?? '');
+  }, [location.pathname, location.search]);
+  return (
+    <form
+      role="search"
+      className="relative mb-2 flex items-center max-sm:hidden"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const q = query.trim();
+        navigate(q ? `${SEARCH_PATH}?q=${encodeURIComponent(q)}` : SEARCH_PATH);
+        onNavigate();
+      }}
+    >
+      <Search size={15} strokeWidth={2.4} className="pointer-events-none absolute left-2.5 text-secondary" aria-hidden="true" />
+      <input
+        type="text"
+        enterKeyHint="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Artists, Songs, Lyrics, and More"
+        aria-label="Search"
+        autoComplete="off"
+        spellCheck={false}
+        className="h-[34px] w-full rounded-pill border border-search-border bg-page pr-3 pl-7 type-callout text-primary placeholder:text-tertiary [&::-webkit-search-cancel-button]:hidden"
+      />
+    </form>
+  );
+}
+
 /** The left glass sidebar (report §1). */
 export function Sidebar() {
   const drawerOpen = useUi((s) => s.drawerOpen);
@@ -181,6 +215,7 @@ export function Sidebar() {
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto pr-3 pl-5 [scrollbar-width:none] max-sm:pt-3">
+          <SidebarSearch onNavigate={close} />
           <NavList items={PRIMARY} onNavigate={close} />
           {signedIn && <LibraryNav onNavigate={close} />}
           {spotifySignedIn && <SpotifyNav onNavigate={close} />}

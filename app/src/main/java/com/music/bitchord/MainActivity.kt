@@ -506,6 +506,7 @@ class MainActivity : AppCompatActivity() {
             // source's rate; see [com.music.bitchord.ui.perf.rememberCanvasFrameRatePressure].
             rememberCanvasFrameRatePressure()
             val liquidGlassEnabled by AppSettings.liquidGlass.collectAsStateWithLifecycle()
+            val searchLiquidGlassEnabled by AppSettings.searchLiquidGlass.collectAsStateWithLifecycle()
             val iosOverscrollFactory = rememberIosOverscrollFactory()
             val performanceRefreshRate by AppSettings.performanceRefreshRate.collectAsStateWithLifecycle()
             val composeView = LocalView.current
@@ -600,6 +601,9 @@ class MainActivity : AppCompatActivity() {
                 // take it away is the saving mode — the listener's own switch, and
                 // the heat episode that takes the same effects for its duration.
                 val glassOn = liquidGlassEnabled && !savingMode
+                // Search keeps its own glass switch (Settings › BETA, off by
+                // default) so the page can stay flat while the bar keeps glass.
+                val searchGlassOn = searchLiquidGlassEnabled && !savingMode && isGlassSupported()
                 val glassReveal = remember { Animatable(if (glassOn) 1f else 0f) }
                 LaunchedEffect(glassOn) {
                     if (!glassOn) glassReveal.snapTo(0f)
@@ -794,7 +798,11 @@ private fun BitChordApp(
     // at all. That is the one draw pass this setting no longer saves.
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val progressiveBlur by AppSettings.progressiveBlur.collectAsStateWithLifecycle()
-    val glassSamplesBackdrop = glassActive
+    val searchLiquidGlass by AppSettings.searchLiquidGlass.collectAsStateWithLifecycle()
+    val searchGlassOn = searchLiquidGlass && isGlassSupported() &&
+        !com.music.bitchord.ui.perf.LocalThermalPerformance.current &&
+        com.music.bitchord.ui.perf.LocalDetailLevel.current != com.music.bitchord.ui.perf.DetailLevel.Minimal
+    val glassSamplesBackdrop = glassActive || searchGlassOn
     // What folds [GlassNavBar] between its expanded and inline shapes. Held here
     // rather than inside the bar because the page's scroll is what drives it,
     // and the page is a sibling of the bar rather than a child.
@@ -3874,7 +3882,14 @@ private fun BitChordApp(
                                 pullState = explorePull,
                                 contentPadding = listPadding,
                             )
-                            TAB_SEARCH -> SearchScreen(
+                            TAB_SEARCH -> CompositionLocalProvider(
+                                LocalGlassSurface provides if (searchGlassOn) {
+                                    { surface, shape -> surface.liquidGlass(shape = shape) }
+                                } else {
+                                    null
+                                },
+                            ) {
+                            SearchScreen(
                                 query = query,
                                 onQueryChange = viewModel::onQueryChange,
                                 filter = filter,
@@ -4058,6 +4073,7 @@ private fun BitChordApp(
                                     )
                                 },
                             )
+                            }
                             TAB_RADIO -> MixesScreen(
                                 title = radioLabel,
                                 state = mixesState,

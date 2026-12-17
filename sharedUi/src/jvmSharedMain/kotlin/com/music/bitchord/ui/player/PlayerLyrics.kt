@@ -259,6 +259,29 @@ private val GLOW_RADIUS = 6.dp
 private val GLOW_ROOM = 10.dp
 private val GLOW_ROOM_VERTICAL = 2.dp
 
+// Lyric line spacing: 0 (tight, the Thai default) to 1 (the original spacing,
+// the English default). Both endpoints are adjustable in Settings.
+private const val TIGHT_SYNCED_LINE_HEIGHT = 36f
+private const val STANDARD_SYNCED_LINE_HEIGHT = 38f
+private const val TIGHT_UNSYNCED_LINE_HEIGHT = 32f
+private const val STANDARD_UNSYNCED_LINE_HEIGHT = 35f
+private val TIGHT_ROW_ROOM = GLOW_ROOM_VERTICAL
+private val STANDARD_ROW_ROOM = GLOW_ROOM
+
+private fun isThaiText(text: String): Boolean = text.any { it in '\u0E00'..'\u0E7F' }
+
+private fun lyricSpacingFor(text: String, thai: Float, latin: Float): Float =
+    (if (isThaiText(text)) thai else latin).coerceIn(0f, 1f)
+
+private fun lyricLineHeightFor(spacing: Float, synced: Boolean): androidx.compose.ui.unit.TextUnit {
+    val tight = if (synced) TIGHT_SYNCED_LINE_HEIGHT else TIGHT_UNSYNCED_LINE_HEIGHT
+    val standard = if (synced) STANDARD_SYNCED_LINE_HEIGHT else STANDARD_UNSYNCED_LINE_HEIGHT
+    return (tight + (standard - tight) * spacing).sp
+}
+
+private fun lyricRowRoomFor(spacing: Float): Dp =
+    TIGHT_ROW_ROOM + (STANDARD_ROW_ROOM - TIGHT_ROW_ROOM) * spacing
+
 /** Applies group alpha while leaving [outset] available for draw overflow. */
 private fun Modifier.alphaLayerWithOutset(alpha: () -> Float, outset: Dp): Modifier = drawWithCache {
     val outsetPx = outset.toPx()
@@ -939,6 +962,7 @@ private fun SweptLyricLine(
     glowAlpha: Float = 0f,
     glowRadius: Dp = GLOW_RADIUS,
     glowRoom: Dp = 0.dp,
+    verticalRoom: Dp = GLOW_ROOM_VERTICAL,
     glowLayerOutset: Dp = 0.dp,
     feather: Boolean = false,
     rise: Boolean = true,
@@ -997,7 +1021,7 @@ private fun SweptLyricLine(
     // for and nothing paying the space back, it just left the line sitting in
     // a pocket of air with the chevron pushed off it.
     val room = if (glowRoom > 0.dp) {
-        Modifier.padding(horizontal = glowRoom, vertical = GLOW_ROOM_VERTICAL)
+        Modifier.padding(horizontal = glowRoom, vertical = verticalRoom)
     } else {
         Modifier
     }
@@ -1955,6 +1979,8 @@ internal fun LyricsPanel(
 ) {
     val panelPlaying = isPlaying && active
     val visibleLyricLines by PlayerSettings.lyricsLineCount.collectAsStateWithLifecycle()
+    val thaiLyricSpacing by PlayerSettings.lyricsThaiSpacing.collectAsStateWithLifecycle()
+    val latinLyricSpacing by PlayerSettings.lyricsLatinSpacing.collectAsStateWithLifecycle()
     val clock = rememberLyricClock(trackKey, playhead, isPlaying, active)
     val subReveal = rememberSubLyricsReveal(subLines, trackKey)
 
@@ -2494,17 +2520,19 @@ internal fun LyricsPanel(
                 }
             } else {
                 val alignEnd = duet && line.alignment == LyricAlignment.End
+                val spacing = lyricSpacingFor(line.text, thaiLyricSpacing, latinLyricSpacing)
+                val rowRoom = lyricRowRoomFor(spacing)
                 val style = if (isSynced) {
                     MaterialTheme.typography.headlineLarge.copy(
                         fontSize = 34.sp,
-                        lineHeight = 36.sp,
+                        lineHeight = lyricLineHeightFor(spacing, synced = true),
                         fontWeight = FontWeight.ExtraBold,
                         textAlign = if (alignEnd) TextAlign.End else TextAlign.Start,
                     )
                 } else {
                     MaterialTheme.typography.headlineMedium.copy(
                         fontSize = 30.sp,
-                        lineHeight = 32.sp,
+                        lineHeight = lyricLineHeightFor(spacing, synced = false),
                         fontWeight = FontWeight.ExtraBold,
                         textAlign = if (alignEnd) TextAlign.End else TextAlign.Start,
                     )
@@ -2751,6 +2779,7 @@ internal fun LyricsPanel(
                         picking = picking,
                         glowAlpha = glow,
                         room = GLOW_ROOM,
+                        verticalRoom = rowRoom,
                         alignEnd = alignEnd,
                         laneLocked = duet,
                         modifier = Modifier.fillMaxWidth(),
@@ -2782,7 +2811,7 @@ internal fun LyricsPanel(
                                 .revealBelow(subReveal.progress)
                                 // Tucked up into the lead's glow inset so the
                                 // pair reads as one line in two scripts.
-                                .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = GLOW_ROOM_VERTICAL)
+                                .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = rowRoom)
                                 .offset(y = -SUB_LYRIC_TUCK)
                                 .graphicsLayer { alpha = SUB_LYRIC_ALPHA },
                         )
@@ -2818,7 +2847,7 @@ internal fun LyricsPanel(
                                     // No top inset: the lead's own bottom room is
                                     // the gap, which leaves the two voices closer
                                     // to each other than to the rows either side.
-                                    .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = GLOW_ROOM_VERTICAL)
+                                    .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = rowRoom)
                                     .graphicsLayer { alpha = BACKING_ALPHA },
                             )
                             sub?.background
@@ -2843,7 +2872,7 @@ internal fun LyricsPanel(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .revealBelow(subReveal.progress)
-                                            .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = GLOW_ROOM_VERTICAL)
+                                            .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = rowRoom)
                                             .offset(y = -SUB_LYRIC_TUCK)
                                             .graphicsLayer { alpha = BACKING_ALPHA * SUB_LYRIC_ALPHA },
                                     )
@@ -2880,6 +2909,7 @@ private fun PanelVoice(
     picking: Boolean = false,
     glowAlpha: Float,
     room: Dp,
+    verticalRoom: Dp = GLOW_ROOM_VERTICAL,
     /** Whether this line is one of the right-hand voice's; see [LyricAlignment]. */
     alignEnd: Boolean,
     /** When true, alignment is driven by lane (duet) not text direction. */
@@ -2921,6 +2951,7 @@ private fun PanelVoice(
             modifier = modifier,
             glowAlpha = glowAlpha,
             glowRoom = room,
+            verticalRoom = verticalRoom,
             feather = isActive,
             rise = rise,
             alignEnd = alignEnd,
@@ -2945,6 +2976,7 @@ private fun PanelVoice(
             modifier = modifier,
             glowAlpha = glowAlpha,
             glowRoom = room,
+            verticalRoom = verticalRoom,
             feather = isActive,
             rise = rise,
             alignEnd = alignEnd,

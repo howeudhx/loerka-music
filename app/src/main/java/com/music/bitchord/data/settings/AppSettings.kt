@@ -600,6 +600,12 @@ object AppSettings {
     val liquidGlass = MutableStateFlow(false)
 
     /**
+     * Liquid glass on the Search page only, separate from [liquidGlass]. Off by
+     * default; the floating bar keeps its own setting either way.
+     */
+    val searchLiquidGlass = MutableStateFlow(false)
+
+    /**
      * Frosts the glass instead of refracting it, for phones the lens shader is too
      * much for: the bar's rim, shadow, tint and motion all stay. A Liquid Glass
      * option, honoured only while [liquidGlass] is on.
@@ -632,6 +638,14 @@ object AppSettings {
 
     /** How many lyric lines the panel shows at once, 2..30 (default 7; 30 means all). */
     val lyricsLineCount = MutableStateFlow(7)
+
+    /**
+     * Lyric line spacing for Thai and non-Thai (English/Latin) lines, 0..1.
+     * 0 is the tight layout and 1 is the original spacing. Thai defaults to
+     * tight; English defaults to the original spacing.
+     */
+    val lyricsThaiSpacing = MutableStateFlow(0f)
+    val lyricsLatinSpacing = MutableStateFlow(1f)
 
     /**
      * The face Thai text in the player and lyrics is set in, and the face Latin
@@ -1235,6 +1249,7 @@ object AppSettings {
         reduceDynamicBlur.value = prefs.getBoolean(KEY_REDUCE_BLUR, false)
         disableBlendEffects.value = prefs.getBoolean(KEY_DISABLE_BLEND_EFFECTS, false)
         liquidGlass.value = prefs.getBoolean(KEY_LIQUID_GLASS, glassDefaultOn)
+        searchLiquidGlass.value = prefs.getBoolean(KEY_SEARCH_LIQUID_GLASS, false)
         glassPerformance.value = prefs.getBoolean(KEY_GLASS_PERFORMANCE, glassDefaultOn)
         progressiveBlur.value = prefs.getBoolean(KEY_PROGRESSIVE_BLUR, glassDefaultOn)
         lyricsBlur.value = prefs.getBoolean(KEY_LYRICS_BLUR, true)
@@ -1246,6 +1261,8 @@ object AppSettings {
             .coerceIn(MIN_SCROLL_MOTION_BLUR_STRENGTH, MAX_SCROLL_MOTION_BLUR_STRENGTH)
         lyricsLineCount.value = prefs.getInt(KEY_LYRICS_LINE_COUNT, DEFAULT_LYRICS_LINE_COUNT)
             .coerceIn(MIN_LYRICS_LINE_COUNT, MAX_LYRICS_LINE_COUNT)
+        lyricsThaiSpacing.value = prefs.getFloat(KEY_LYRICS_THAI_SPACING, 0f).coerceIn(0f, 1f)
+        lyricsLatinSpacing.value = prefs.getFloat(KEY_LYRICS_LATIN_SPACING, 1f).coerceIn(0f, 1f)
         thaiFont.value = prefs.getString(KEY_THAI_FONT, PlayerFontId.NOTO_SANS_THAI)
             ?: PlayerFontId.NOTO_SANS_THAI
         latinFont.value = prefs.getString(KEY_LATIN_FONT, PlayerFontId.THEME)
@@ -1900,6 +1917,23 @@ object AppSettings {
         val clamped = value.coerceIn(MIN_LYRICS_LINE_COUNT, MAX_LYRICS_LINE_COUNT)
         lyricsLineCount.value = clamped
         prefs.edit().putInt(KEY_LYRICS_LINE_COUNT, clamped).apply()
+    }
+
+    fun setSearchLiquidGlass(value: Boolean) {
+        searchLiquidGlass.value = value
+        prefs.edit().putBoolean(KEY_SEARCH_LIQUID_GLASS, value).apply()
+    }
+
+    fun setLyricsThaiSpacing(value: Float) {
+        val clamped = value.coerceIn(0f, 1f)
+        lyricsThaiSpacing.value = clamped
+        prefs.edit().putFloat(KEY_LYRICS_THAI_SPACING, clamped).apply()
+    }
+
+    fun setLyricsLatinSpacing(value: Float) {
+        val clamped = value.coerceIn(0f, 1f)
+        lyricsLatinSpacing.value = clamped
+        prefs.edit().putFloat(KEY_LYRICS_LATIN_SPACING, clamped).apply()
     }
 
     fun setThaiFont(value: String) {
@@ -2751,6 +2785,9 @@ object AppSettings {
     private const val KEY_REDUCE_BLUR = "reduce_dynamic_blur"
     private const val KEY_DISABLE_BLEND_EFFECTS = "disable_blend_effects"
     private const val KEY_LIQUID_GLASS = "liquid_glass"
+    private const val KEY_SEARCH_LIQUID_GLASS = "search_liquid_glass"
+    private const val KEY_LYRICS_THAI_SPACING = "lyrics_thai_spacing"
+    private const val KEY_LYRICS_LATIN_SPACING = "lyrics_latin_spacing"
     private const val KEY_GLASS_PERFORMANCE = "glass_performance"
     private const val KEY_PROGRESSIVE_BLUR = "progressive_blur"
     private const val KEY_LYRICS_BLUR = "lyrics_blur"
