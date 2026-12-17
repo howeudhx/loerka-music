@@ -266,14 +266,14 @@ fun GlassNavBar(
                 if (showBarLabels) {
                     Text(
                         text = tab.label,
-                        style = tabLabelStyle(),
+                        style = tabLabelStyle(barScale),
                         color = tint,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         // The library's Tab stacks the glyph and the label
                         // with nothing between them; the plain bar spaces
                         // them, and this is where that gap goes.
-                        modifier = Modifier.padding(top = TAB_ICON_LABEL_GAP),
+                        modifier = Modifier.padding(top = TAB_ICON_LABEL_GAP * barScale),
                     )
                 }
             }

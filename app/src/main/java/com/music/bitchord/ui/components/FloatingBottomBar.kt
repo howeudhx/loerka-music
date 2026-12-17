@@ -126,8 +126,8 @@ internal val TAB_ICON_SIZE = 24.dp
 
 /** A tab's label: Apple's 10pt, letter-spaced as SF Pro Text sets it. */
 @Composable
-internal fun tabLabelStyle(): TextStyle =
-    MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 0.5.sp)
+internal fun tabLabelStyle(scale: Float = 1f): TextStyle =
+    MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp * scale, letterSpacing = 0.5.sp)
 
 /**
  * The spring the selection indicator and the tab glyphs both travel on.
@@ -424,10 +424,10 @@ private fun BottomBarItem(
                 },
         )
         if (showLabel) {
-            Spacer(modifier = Modifier.height(TAB_ICON_LABEL_GAP))
+            Spacer(modifier = Modifier.height(TAB_ICON_LABEL_GAP * barScale))
             Text(
                 text = tab.label,
-                style = tabLabelStyle(),
+                style = tabLabelStyle(barScale),
                 color = tint,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
