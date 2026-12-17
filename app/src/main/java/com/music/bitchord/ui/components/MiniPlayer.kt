@@ -83,7 +83,7 @@ import kotlin.math.sqrt
  * The transport buttons' touch target. Material's default 48dp is what a bar
  * this slim is really made of, so it sets the height on its own.
  */
-private val GLYPH_SLOT = 34.dp
+private val GLYPH_SLOT = 40.dp
 
 /**
  * The play and skip glyphs themselves.
@@ -94,7 +94,7 @@ private val GLYPH_SLOT = 34.dp
  * taller, which is not what a bigger glyph is being asked for. At 32 there is
  * still 4dp of clearance to the slot's edge on every side.
  */
-private val GLYPH_SIZE = 27.dp
+private val GLYPH_SIZE = 32.dp
 
 /** The spinner that stands in for the play glyph, kept in proportion to it. */
 private val SPINNER_SIZE = 22.dp
@@ -117,7 +117,7 @@ private val TRANSPORT_GAP = 8.dp
  * Vertical padding, which with the 40dp artwork sets the bar's height at 56dp
  * and so its pill radius at 28.
  */
-private val ROW_PADDING_VERTICAL = 6.dp
+private val ROW_PADDING_VERTICAL = 8.dp
 
 /**
  * Horizontal padding, deliberately larger than the vertical.
@@ -373,7 +373,6 @@ fun MiniPlayer(
     autoMixArtwork: (@Composable (String?, Modifier) -> Unit)? = null,
 ) {
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
-    val playerBarScale by AppSettings.miniPlayerScale.collectAsStateWithLifecycle()
     val haptics = rememberHaptics()
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
     val nextMotion = rememberPlayerSkipMotion(active = animationsActive, reduceMotion = reduceAnimation)
@@ -431,21 +430,20 @@ fun MiniPlayer(
                 .fillMaxWidth()
                 .padding(
                     horizontal = ROW_PADDING_HORIZONTAL,
-                    vertical = ROW_PADDING_VERTICAL * playerBarScale,
+                    vertical = ROW_PADDING_VERTICAL,
                 ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // A music video plays here at its own 16:9, as the web player's
             // mini player does, rather than cropped into the square cover.
             val showsPicture = song.isVideo && MusicOnlyPlayback.showsPicture(song.videoId)
-            val artHeight = 36.dp * playerBarScale
             val artWidth by animateDpAsState(
-                targetValue = if (showsPicture && !VideoThumbnails.square) VIDEO_ART_WIDTH * playerBarScale else artHeight,
+                targetValue = if (showsPicture && !VideoThumbnails.square) VIDEO_ART_WIDTH else 40.dp,
                 label = "miniArtWidth",
             )
             Box(
                 modifier = Modifier
-                    .size(width = artWidth, height = artHeight)
+                    .size(width = artWidth, height = 40.dp)
                     .playerDockArt(dock, ART_CORNER)
                     .clip(RoundedCornerShape(ART_CORNER))
                     .thumbnailBorder(RoundedCornerShape(ART_CORNER))

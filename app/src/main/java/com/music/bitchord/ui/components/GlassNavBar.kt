@@ -125,8 +125,6 @@ fun GlassNavBar(
     val selectedColor = contentColor
     val unselectedColor = contentColor.copy(alpha = 0.65f)
     val haptics = rememberHaptics()
-    val showBarLabels by AppSettings.bottomBarLabels.collectAsStateWithLifecycle()
-    val barScale by AppSettings.bottomBarScale.collectAsStateWithLifecycle()
 
     // The tab content lambdas below are captured once per contentKey and held
     // until it changes, so a click handler that reached back to this call's
@@ -223,7 +221,7 @@ fun GlassNavBar(
         // inset the ripple.
         sizes = FloatingTabBarDefaults.sizes(
             tabBarContentPadding = PaddingValues(PILL_INSET),
-            tabExpandedContentPadding = PaddingValues(vertical = TAB_VERTICAL_PADDING * barScale),
+            tabExpandedContentPadding = PaddingValues(vertical = TAB_VERTICAL_PADDING),
             // Collapsed, Apple's row is narrower and more spaced: 48pt circles
             // 28pt in from the screen's sides, 14pt apart, centred on the line
             // the expanded bar's middle runs along.
@@ -236,8 +234,8 @@ fun GlassNavBar(
         ),
         // Held too: this is declared `Any?`, so a fresh list every pass is a
         // changed argument by identity and defeats skipping on its own.
-        contentKey = remember(selectedIndex, tabs, contentColor, showBarLabels, barScale) {
-            listOf(selectedIndex, tabs, contentColor, showBarLabels, barScale)
+        contentKey = remember(selectedIndex, tabs, contentColor) {
+            listOf(selectedIndex, tabs, contentColor)
         },
         // Expanded, Search shares the tab pill; collapsed, it is the circle at
         // the end of the row.
@@ -259,23 +257,21 @@ fun GlassNavBar(
                     imageVector = tab.icon,
                     contentDescription = tab.label,
                     tint = tint,
-                    modifier = Modifier.size(TAB_ICON_SIZE * barScale),
+                    modifier = Modifier.size(TAB_ICON_SIZE),
                 )
             }
             val title = @Composable {
-                if (showBarLabels) {
-                    Text(
-                        text = tab.label,
-                        style = tabLabelStyle(barScale),
-                        color = tint,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        // The library's Tab stacks the glyph and the label
-                        // with nothing between them; the plain bar spaces
-                        // them, and this is where that gap goes.
-                        modifier = Modifier.padding(top = TAB_ICON_LABEL_GAP * barScale),
-                    )
-                }
+                Text(
+                    text = tab.label,
+                    style = tabLabelStyle(),
+                    color = tint,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    // The library's Tab stacks the glyph and the label
+                    // with nothing between them; the plain bar spaces
+                    // them, and this is where that gap goes.
+                    modifier = Modifier.padding(top = TAB_ICON_LABEL_GAP),
+                )
             }
             if (index == standaloneIndex) {
                 // Titled for the expanded bar, where it is the pill's last tab.
@@ -345,8 +341,8 @@ private fun GlassNowPlaying(
         fontSize = ACCESSORY_ARTIST_SIZE,
         letterSpacing = ACCESSORY_ARTIST_TRACKING,
     )
-    val glyphSlot = if (isInline) 28.dp else 34.dp
-    val glyphSize = if (isInline) 21.dp else EXPANDED_GLYPH_SIZE
+    val glyphSlot = if (isInline) 32.dp else 40.dp
+    val glyphSize = if (isInline) 24.dp else EXPANDED_GLYPH_SIZE
 
     Box(
         // Inline, the accessory is stretched to the row's height by the tab bar
@@ -396,9 +392,10 @@ private fun GlassNowPlaying(
                     // away from it; at 8dp its corner met the curve.
                     start = 16.dp,
                     end = if (isInline) 8.dp else 12.dp,
-                    // Slimmer accessory: 34dp transport in 2dp of padding.
-                    top = 2.dp,
-                    bottom = 2.dp,
+                    // Expanded, the 40dp play button and these come to the 48dp
+                    // Apple's accessory is.
+                    top = 4.dp,
+                    bottom = 4.dp,
                 ),
         ) {
             // A music video plays in the cover's place at its own 16:9, as in
@@ -511,7 +508,7 @@ private val INLINE_SPACING = 14.dp
  * one, 48 — a 28dp glyph in 10dp of padding — so the one folds onto the
  * other's centre line.
  */
-private val INLINE_LIFT = 1.dp
+private val INLINE_LIFT = 7.dp
 
 /**
  * The accessory's type, measured off Apple's, collapsed and expanded alike:
@@ -532,8 +529,8 @@ private val ACCESSORY_ARTIST_SIZE = 12.sp
 private val ACCESSORY_ARTIST_TRACKING = 0.35.sp
 
 /** The accessory's artwork, about Apple's 30pt at both densities, and its corner. */
-private val ACCESSORY_ART_SIZE = 28.dp
-private val ACCESSORY_ART_CORNER = 5.2.dp
+private val ACCESSORY_ART_SIZE = 30.4.dp
+private val ACCESSORY_ART_CORNER = 5.7.dp
 
 /** The expanded play glyph: its triangle about Apple's 15pt tall. */
-private val EXPANDED_GLYPH_SIZE = 25.dp
+private val EXPANDED_GLYPH_SIZE = 29.dp

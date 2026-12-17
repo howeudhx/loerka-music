@@ -1648,11 +1648,4 @@
     <string name="lyrics_spacing_english">English lyric spacing</string>
     <string name="lyrics_spacing_english_subtitle">Original spacing by default; lower brings lines closer.</string>
     <string name="lyrics_spacing_value">%1$d%%</string>
-    <string name="bottom_bar_labels">Show bar labels</string>
-    <string name="bottom_bar_labels_subtitle">Show a name under each tab icon.</string>
-    <string name="bottom_bar_size">Bar size</string>
-    <string name="bottom_bar_size_subtitle">Make the bottom bar taller or more compact.</string>
-    <string name="bottom_bar_size_value">%1$d%%</string>
-    <string name="player_bar_size">Player bar size</string>
-    <string name="player_bar_size_subtitle">Make the player bar taller or more compact.</string>
 </resources>

@@ -116,18 +116,22 @@ private val GESTURE_BAR_FLOOR = 15.dp
  * numbers are a pair: change one and the bar's height moves unless the other
  * moves against it.
  */
-internal val TAB_VERTICAL_PADDING = 10.dp
+internal val TAB_VERTICAL_PADDING = 6.5.dp
 
 /** The gap between a tab's glyph and its label, in both bars. */
 internal val TAB_ICON_LABEL_GAP = 1.dp
 
-/** A tab's glyph box: the 1.6.14 bar's 24dp icon. */
-internal val TAB_ICON_SIZE = 25.dp
+/**
+ * A tab's glyph box. Apple's glyphs stand 21 to 24pt in a bar 61pt tall, a
+ * larger share of it than these had at 25dp in 70; at 28 they come out at
+ * Apple's sizes, and with the padding above the bar is 62dp.
+ */
+internal val TAB_ICON_SIZE = 28.dp
 
 /** A tab's label: Apple's 10pt, letter-spaced as SF Pro Text sets it. */
 @Composable
-internal fun tabLabelStyle(scale: Float = 1f): TextStyle =
-    MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp * scale, letterSpacing = 0.5.sp)
+internal fun tabLabelStyle(): TextStyle =
+    MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 0.5.sp)
 
 /**
  * The spring the selection indicator and the tab glyphs both travel on.
@@ -186,8 +190,6 @@ fun FloatingBottomBar(
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val useGlass = LocalLiquidGlassEnabled.current && isGlassSupported()
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
-    val showBarLabels by AppSettings.bottomBarLabels.collectAsStateWithLifecycle()
-    val barScale by AppSettings.bottomBarScale.collectAsStateWithLifecycle()
     // The glass settle is exactly the motion "reduce animation" promises to
     // drop — snapping both the indicator's travel and the glyph's pop to
     // their target leaves the tap itself instant rather than eased.
@@ -352,8 +354,6 @@ fun FloatingBottomBar(
                     glassSpec = glassSpec,
                     selectedTint = adaptiveTint,
                     unselectedTint = adaptiveTint?.copy(alpha = 0.65f),
-                    showLabel = showBarLabels,
-                    barScale = barScale,
                     onClick = { onTabSelected(index) },
                     onActiveTabTap = onActiveTabTap,
                     modifier = Modifier.weight(1f),
@@ -368,8 +368,6 @@ private fun BottomBarItem(
     tab: BottomTab,
     selected: Boolean,
     glassSpec: AnimationSpec<Float>,
-    showLabel: Boolean,
-    barScale: Float,
     onClick: () -> Unit,
     onActiveTabTap: () -> Unit,
     modifier: Modifier = Modifier,
@@ -410,28 +408,26 @@ private fun BottomBarItem(
                 }
                 onClick()
             }
-            .padding(vertical = TAB_VERTICAL_PADDING * barScale),
+            .padding(vertical = TAB_VERTICAL_PADDING),
     ) {
         Icon(
             imageVector = tab.icon,
             contentDescription = tab.label,
             tint = tint,
             modifier = Modifier
-                .size(TAB_ICON_SIZE * barScale)
+                .size(TAB_ICON_SIZE)
                 .graphicsLayer {
                     scaleX = scale
                     scaleY = scale
                 },
         )
-        if (showLabel) {
-            Spacer(modifier = Modifier.height(TAB_ICON_LABEL_GAP * barScale))
-            Text(
-                text = tab.label,
-                style = tabLabelStyle(barScale),
-                color = tint,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        Spacer(Modifier.height(TAB_ICON_LABEL_GAP))
+        Text(
+            text = tab.label,
+            style = tabLabelStyle(),
+            color = tint,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }

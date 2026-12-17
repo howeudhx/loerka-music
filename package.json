@@ -1,0 +1,15 @@
+{
+  "name": "bitchord",
+  "private": true,
+  "description": "Workspace entry point. The Android app is built with Gradle; the web client lives in web/app and is what these scripts serve.",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm --dir web --filter @bitchord/app build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.1.0"
+  }
+}
