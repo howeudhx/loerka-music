@@ -116,17 +116,13 @@ private val GESTURE_BAR_FLOOR = 15.dp
  * numbers are a pair: change one and the bar's height moves unless the other
  * moves against it.
  */
-internal val TAB_VERTICAL_PADDING = 7.dp
+internal val TAB_VERTICAL_PADDING = 4.5.dp
 
 /** The gap between a tab's glyph and its label, in both bars. */
 internal val TAB_ICON_LABEL_GAP = 1.dp
 
-/**
- * A tab's glyph box. Apple's glyphs stand 21 to 24pt in a bar 61pt tall, a
- * larger share of it than these had at 25dp in 70; at 28 they come out at
- * Apple's sizes, and with the padding above the bar is 62dp.
- */
-internal val TAB_ICON_SIZE = 27.dp
+/** A tab's glyph box: the 1.6.14 bar's 24dp icon. */
+internal val TAB_ICON_SIZE = 24.dp
 
 /** A tab's label: Apple's 10pt, letter-spaced as SF Pro Text sets it. */
 @Composable
@@ -414,7 +410,7 @@ private fun BottomBarItem(
                 }
                 onClick()
             }
-            .padding(vertical = 10.dp * barScale),
+            .padding(vertical = TAB_VERTICAL_PADDING * barScale),
     ) {
         Icon(
             imageVector = tab.icon,
