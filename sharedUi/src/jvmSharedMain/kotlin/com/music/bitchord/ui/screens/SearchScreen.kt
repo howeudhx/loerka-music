@@ -94,7 +94,6 @@ import com.music.bitchord.ui.components.scrollMotionBlur
 import com.music.bitchord.ui.components.ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.SearchField
 import com.music.bitchord.ui.components.SongRow
-import com.music.bitchord.ui.components.glassSurface
 import com.music.bitchord.ui.components.SearchPlayingBars
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.components.songListSkeleton
@@ -269,7 +268,7 @@ fun SearchScreen(
                     } else {
                         stringResource(Res.string.search_hint)
                     },
-                    glass = true,
+                    glass = false,
                     modifier = Modifier.padding(start = PAGE_GUTTER, end = PAGE_GUTTER, bottom = 4.dp),
                 )
             }
@@ -304,7 +303,7 @@ fun SearchScreen(
                     options = SearchFilter.entries.map { it.label },
                     selectedIndex = filter.ordinal,
                     onSelect = { onFilterChange(SearchFilter.entries[it]) },
-                    glass = true,
+                    glass = false,
                     modifier = Modifier.padding(start = PAGE_GUTTER, end = PAGE_GUTTER, bottom = 6.dp),
                 )
             }
@@ -337,7 +336,7 @@ fun SearchScreen(
                         modifier = Modifier
                             .padding(horizontal = PAGE_GUTTER, vertical = 6.dp)
                             .fillMaxWidth()
-                            .glassSurface(RoundedCornerShape(22.dp), MaterialTheme.colorScheme.surfaceVariant)
+                            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(22.dp))
                             .clip(RoundedCornerShape(22.dp))
                             .padding(vertical = 4.dp),
                     ) {
@@ -576,7 +575,7 @@ private fun TopResultCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = PAGE_GUTTER, vertical = 6.dp)
-            .glassSurface(RoundedCornerShape(20.dp), MaterialTheme.colorScheme.surfaceVariant)
+            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(20.dp))
             .clip(RoundedCornerShape(20.dp))
             .longPressMenuClickable(onClick = onPlay, onLongClick = onLongPress)
             .contextClick(onLongPress)
@@ -645,7 +644,7 @@ private fun GlassActionButton(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .glassSurface(RoundedCornerShape(percent = 50), MaterialTheme.colorScheme.surfaceVariant)
+            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(percent = 50))
             .clickable(onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 10.dp),
     ) {
@@ -896,7 +895,7 @@ private fun LazyListScope.recentSearches(
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
-                    .glassSurface(RoundedCornerShape(percent = 50), MaterialTheme.colorScheme.surfaceVariant)
+                    .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(percent = 50))
                     .clip(RoundedCornerShape(percent = 50))
                     .clickable(onClick = onClear)
                     .padding(horizontal = 14.dp, vertical = 6.dp),
@@ -945,7 +944,7 @@ private fun LazyListScope.recentAddonSearches(
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
-                    .glassSurface(RoundedCornerShape(percent = 50), MaterialTheme.colorScheme.surfaceVariant)
+                    .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(percent = 50))
                     .clip(RoundedCornerShape(percent = 50))
                     .clickable(onClick = onClear)
                     .padding(horizontal = 14.dp, vertical = 6.dp),

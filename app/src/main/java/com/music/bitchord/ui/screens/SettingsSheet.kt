@@ -1044,6 +1044,38 @@ fun SettingsScreen(
                     )
                 }
             }
+            val playbackThaiSpacingTitle = stringResource(R.string.lyrics_spacing_thai)
+            row(playbackThaiSpacingTitle, "lyrics", "spacing", "thai", "ระยะห่าง") {
+                SliderRow(
+                    icon = SfIcons.Notes,
+                    title = playbackThaiSpacingTitle,
+                    subtitle = stringResource(R.string.lyrics_spacing_thai_subtitle),
+                    value = stringResource(
+                        R.string.lyrics_spacing_value,
+                        (lyricsThaiSpacing * 100).roundToInt(),
+                    ),
+                    sliderValue = lyricsThaiSpacing,
+                    onSliderValue = AppSettings::setLyricsThaiSpacing,
+                    valueRange = 0f..1f,
+                    steps = 9,
+                )
+            }
+            val playbackEnglishSpacingTitle = stringResource(R.string.lyrics_spacing_english)
+            row(playbackEnglishSpacingTitle, "lyrics", "spacing", "english") {
+                SliderRow(
+                    icon = SfIcons.Notes,
+                    title = playbackEnglishSpacingTitle,
+                    subtitle = stringResource(R.string.lyrics_spacing_english_subtitle),
+                    value = stringResource(
+                        R.string.lyrics_spacing_value,
+                        (lyricsLatinSpacing * 100).roundToInt(),
+                    ),
+                    sliderValue = lyricsLatinSpacing,
+                    onSliderValue = AppSettings::setLyricsLatinSpacing,
+                    valueRange = 0f..1f,
+                    steps = 9,
+                )
+            }
         }
 
         if (shows(SettingsCategory.CONTENT_PREFERENCES)) SearchableSettingsGroup(search, header = stringResource(R.string.content_preferences)) {
@@ -2142,32 +2174,6 @@ fun SettingsScreen(
                     title = appLanguageTitle,
                     subtitle = stringResource(languageDisplayNameRes(selectedLanguage)),
                     onClick = onAppLanguage,
-                )
-            }
-        }
-
-        if (shows(SettingsCategory.BETA)) SearchableSettingsGroup(search, header = stringResource(R.string.beta_settings)) {
-            val searchGlassTitle = stringResource(R.string.search_liquid_glass)
-            row(searchGlassTitle, "search", "glass", "liquid", "beta") {
-                SettingsRow(
-                    icon = SfIcons.AutoAwesome,
-                    title = searchGlassTitle,
-                    subtitle = stringResource(
-                        if (liquidGlassSupported) {
-                            R.string.search_liquid_glass_subtitle
-                        } else {
-                            R.string.liquid_glass_unavailable
-                        },
-                    ),
-                    enabled = liquidGlassSupported,
-                    trailing = {
-                        IosSwitch(
-                            checked = searchLiquidGlass,
-                            onCheckedChange = AppSettings::setSearchLiquidGlass,
-                            enabled = liquidGlassSupported,
-                        )
-                    },
-                    onClick = { AppSettings.setSearchLiquidGlass(!searchLiquidGlass) },
                 )
             }
         }
@@ -3304,7 +3310,6 @@ enum class SettingsCategory(@param:StringRes val title: Int) {
     YOUR_DATA(R.string.your_data),
     MISCELLANEOUS(R.string.miscellaneous),
     LANGUAGE(R.string.language),
-    BETA(R.string.beta_settings),
     ;
 
     val icon: ImageVector
@@ -3319,7 +3324,6 @@ enum class SettingsCategory(@param:StringRes val title: Int) {
             YOUR_DATA -> SfIcons.YourData
             MISCELLANEOUS -> SfIcons.Miscellaneous
             LANGUAGE -> SfIcons.Language
-            BETA -> SfIcons.Bug
         }
 }
 

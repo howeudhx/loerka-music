@@ -261,11 +261,11 @@ private val GLOW_ROOM_VERTICAL = 2.dp
 
 // Lyric line spacing: 0 (tight, the Thai default) to 1 (the original spacing,
 // the English default). Both endpoints are adjustable in Settings.
-private const val TIGHT_SYNCED_LINE_HEIGHT = 36f
+private const val TIGHT_SYNCED_LINE_HEIGHT = 30f
 private const val STANDARD_SYNCED_LINE_HEIGHT = 38f
-private const val TIGHT_UNSYNCED_LINE_HEIGHT = 32f
+private const val TIGHT_UNSYNCED_LINE_HEIGHT = 26f
 private const val STANDARD_UNSYNCED_LINE_HEIGHT = 35f
-private val TIGHT_ROW_ROOM = GLOW_ROOM_VERTICAL
+private val TIGHT_ROW_ROOM = 0.dp
 private val STANDARD_ROW_ROOM = GLOW_ROOM
 
 private fun isThaiText(text: String): Boolean = text.any { it in '\u0E00'..'\u0E7F' }

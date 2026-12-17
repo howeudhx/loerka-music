@@ -603,7 +603,7 @@ class MainActivity : AppCompatActivity() {
                 val glassOn = liquidGlassEnabled && !savingMode
                 // Search keeps its own glass switch (Settings › BETA, off by
                 // default) so the page can stay flat while the bar keeps glass.
-                val searchGlassOn = searchLiquidGlassEnabled && !savingMode && isGlassSupported()
+                val searchGlassOn = false
                 val glassReveal = remember { Animatable(if (glassOn) 1f else 0f) }
                 LaunchedEffect(glassOn) {
                     if (!glassOn) glassReveal.snapTo(0f)
@@ -798,10 +798,7 @@ private fun BitChordApp(
     // at all. That is the one draw pass this setting no longer saves.
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val progressiveBlur by AppSettings.progressiveBlur.collectAsStateWithLifecycle()
-    val searchLiquidGlass by AppSettings.searchLiquidGlass.collectAsStateWithLifecycle()
-    val searchGlassOn = searchLiquidGlass && isGlassSupported() &&
-        !com.music.bitchord.ui.perf.LocalThermalPerformance.current &&
-        com.music.bitchord.ui.perf.LocalDetailLevel.current != com.music.bitchord.ui.perf.DetailLevel.Minimal
+    val searchGlassOn = false
     val glassSamplesBackdrop = glassActive || searchGlassOn
     // What folds [GlassNavBar] between its expanded and inline shapes. Held here
     // rather than inside the bar because the page's scroll is what drives it,

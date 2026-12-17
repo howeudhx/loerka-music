@@ -11,12 +11,12 @@ APK downloads for Loerka Music (package `com.dev.bitchord`).
 
 ## Latest beta
 
-`beta/BitChord-1.6.29-arm64-v8a.apk`
+`beta/BitChord-1.6.30-arm64-v8a.apk`
 
-- version 1.6.29 (versionCode 126), arm64-v8a, minSdk 26, targetSdk 36
-- built from the current source with the Thermal Guard notice, Search glass
-  setting, thicker music bar and adjustable lyric spacing;
-  versionCode 126 installs over 1.6.28 (versionCode 125)
+- version 1.6.30 (versionCode 127), arm64-v8a, minSdk 26, targetSdk 36
+- built from the current source with tighter Thai lyric spacing, lyric spacing
+  sliders also under Playback, and a plain solid Search UI (Liquid Glass
+  removed from Search, kept on the bar); versionCode 127 installs over 1.6.29 (versionCode 126)
 - **Thermal Guard notice:** Material 3 dark `#101216` dashboard sheet, 20 dp
   corners, one red action (`#FF5A4E`), ranked trade-off rows naming each
   effect, live reading / loading / mode-on status line, and the restore note
