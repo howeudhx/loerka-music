@@ -1708,4 +1708,9 @@
     <string name="lyrics_spacing_english">Spaziatura testi in inglese</string>
     <string name="lyrics_spacing_english_subtitle">Spaziatura originale per impostazione predefinita; valori più bassi avvicinano le righe.</string>
     <string name="lyrics_spacing_value">%1$d%%</string>
+    <string name="bottom_bar_labels">Show bar labels</string>
+    <string name="bottom_bar_labels_subtitle">Show a name under each tab icon.</string>
+    <string name="bottom_bar_size">Bar size</string>
+    <string name="bottom_bar_size_subtitle">Make the bottom bar taller or more compact.</string>
+    <string name="bottom_bar_size_value">%1$d%%</string>
 </resources>

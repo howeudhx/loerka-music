@@ -631,7 +631,7 @@ object AppSettings {
 
     /**
      * Scroll motion blur strength, 10..100 percent of the full radius. Follows
-     * the measured display refresh rate (60Hz -> 30%, 80-90Hz -> 20%,
+     * the measured display refresh rate (60Hz -> 40%, 80-90Hz -> 20%,
      * 120Hz and up -> 10%) and can still be moved in the settings page.
      */
     val scrollMotionBlurStrength = MutableStateFlow(DEFAULT_SCROLL_MOTION_BLUR_STRENGTH)
@@ -646,6 +646,12 @@ object AppSettings {
      */
     val lyricsThaiSpacing = MutableStateFlow(0f)
     val lyricsLatinSpacing = MutableStateFlow(1f)
+
+    /** Show the tab labels under the bottom-bar icons. */
+    val bottomBarLabels = MutableStateFlow(true)
+
+    /** Bottom bar thickness scale, 0.8..1.5 (default 1.2). */
+    val bottomBarScale = MutableStateFlow(1.2f)
 
     /**
      * The face Thai text in the player and lyrics is set in, and the face Latin
@@ -1263,6 +1269,8 @@ object AppSettings {
             .coerceIn(MIN_LYRICS_LINE_COUNT, MAX_LYRICS_LINE_COUNT)
         lyricsThaiSpacing.value = prefs.getFloat(KEY_LYRICS_THAI_SPACING, 0f).coerceIn(0f, 1f)
         lyricsLatinSpacing.value = prefs.getFloat(KEY_LYRICS_LATIN_SPACING, 1f).coerceIn(0f, 1f)
+        bottomBarLabels.value = prefs.getBoolean(KEY_BOTTOM_BAR_LABELS, true)
+        bottomBarScale.value = prefs.getFloat(KEY_BOTTOM_BAR_SCALE, 1.2f).coerceIn(0.8f, 1.5f)
         thaiFont.value = prefs.getString(KEY_THAI_FONT, PlayerFontId.NOTO_SANS_THAI)
             ?: PlayerFontId.NOTO_SANS_THAI
         latinFont.value = prefs.getString(KEY_LATIN_FONT, PlayerFontId.THEME)
@@ -1894,7 +1902,7 @@ object AppSettings {
 
     /**
      * Strength for a measured display refresh rate: slower panels get more
-     * blur because their frames move further between samples. 60Hz -> 30%,
+     * blur because their frames move further between samples. 60Hz -> 40%,
      * 80-90Hz -> 20%, 120Hz and up -> 10%.
      */
     fun motionBlurStrengthForRefreshRate(refreshRateHz: Float?): Int {
@@ -1902,7 +1910,7 @@ object AppSettings {
             return DEFAULT_SCROLL_MOTION_BLUR_STRENGTH
         }
         return when {
-            refreshRateHz <= 65f -> 30
+            refreshRateHz <= 65f -> 40
             refreshRateHz <= 100f -> 20
             else -> 10
         }
@@ -1922,6 +1930,17 @@ object AppSettings {
     fun setSearchLiquidGlass(value: Boolean) {
         searchLiquidGlass.value = value
         prefs.edit().putBoolean(KEY_SEARCH_LIQUID_GLASS, value).apply()
+    }
+
+    fun setBottomBarLabels(value: Boolean) {
+        bottomBarLabels.value = value
+        prefs.edit().putBoolean(KEY_BOTTOM_BAR_LABELS, value).apply()
+    }
+
+    fun setBottomBarScale(value: Float) {
+        val clamped = value.coerceIn(0.8f, 1.5f)
+        bottomBarScale.value = clamped
+        prefs.edit().putFloat(KEY_BOTTOM_BAR_SCALE, clamped).apply()
     }
 
     fun setLyricsThaiSpacing(value: Float) {
@@ -2788,6 +2807,8 @@ object AppSettings {
     private const val KEY_SEARCH_LIQUID_GLASS = "search_liquid_glass"
     private const val KEY_LYRICS_THAI_SPACING = "lyrics_thai_spacing"
     private const val KEY_LYRICS_LATIN_SPACING = "lyrics_latin_spacing"
+    private const val KEY_BOTTOM_BAR_LABELS = "bottom_bar_labels"
+    private const val KEY_BOTTOM_BAR_SCALE = "bottom_bar_scale"
     private const val KEY_GLASS_PERFORMANCE = "glass_performance"
     private const val KEY_PROGRESSIVE_BLUR = "progressive_blur"
     private const val KEY_LYRICS_BLUR = "lyrics_blur"
@@ -2796,7 +2817,7 @@ object AppSettings {
     private const val KEY_LYRICS_LINE_COUNT = "lyrics_line_count"
     private const val MIN_SCROLL_MOTION_BLUR_STRENGTH = 10
     private const val MAX_SCROLL_MOTION_BLUR_STRENGTH = 100
-    private const val DEFAULT_SCROLL_MOTION_BLUR_STRENGTH = 30
+    private const val DEFAULT_SCROLL_MOTION_BLUR_STRENGTH = 40
     private const val MIN_LYRICS_LINE_COUNT = 2
     /** At or above this count the panel shows every lyric line the song has. */
     private const val MAX_LYRICS_LINE_COUNT = 30

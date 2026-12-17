@@ -2071,13 +2071,13 @@ class SourcesTest {
      */
     @Test
     fun `motion blur strength follows the measured refresh rate`() {
-        assertEquals(30, AppSettings.motionBlurStrengthForRefreshRate(60f))
+        assertEquals(40, AppSettings.motionBlurStrengthForRefreshRate(60f))
         assertEquals(20, AppSettings.motionBlurStrengthForRefreshRate(80f))
         assertEquals(20, AppSettings.motionBlurStrengthForRefreshRate(85f))
         assertEquals(20, AppSettings.motionBlurStrengthForRefreshRate(90f))
         assertEquals(10, AppSettings.motionBlurStrengthForRefreshRate(120f))
         assertEquals(10, AppSettings.motionBlurStrengthForRefreshRate(144f))
-        assertEquals(30, AppSettings.motionBlurStrengthForRefreshRate(null))
-        assertEquals(30, AppSettings.motionBlurStrengthForRefreshRate(0f))
+        assertEquals(40, AppSettings.motionBlurStrengthForRefreshRate(null))
+        assertEquals(40, AppSettings.motionBlurStrengthForRefreshRate(0f))
     }
 }

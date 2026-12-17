@@ -1748,4 +1748,9 @@
     <string name="lyrics_spacing_english">ระยะห่างเนื้อเพลงอังกฤษ</string>
     <string name="lyrics_spacing_english_subtitle">ค่าเริ่มต้นคือระยะห่างเดิม ลดลงเพื่อให้บรรทัดชิดขึ้น</string>
     <string name="lyrics_spacing_value">%1$d%%</string>
+    <string name="bottom_bar_labels">แสดงชื่อแถบ</string>
+    <string name="bottom_bar_labels_subtitle">แสดงชื่อกำกับใต้ไอคอนแต่ละแท็บ</string>
+    <string name="bottom_bar_size">ขนาดแถบ</string>
+    <string name="bottom_bar_size_subtitle">ปรับความหนาของแถบด้านล่างให้ใหญ่ขึ้นหรือเล็กลง</string>
+    <string name="bottom_bar_size_value">%1$d%%</string>
 </resources>

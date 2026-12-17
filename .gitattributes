@@ -1,0 +1,2 @@
+native/ffmpeg/build.sh text eol=lf
+*.apk diff=apk

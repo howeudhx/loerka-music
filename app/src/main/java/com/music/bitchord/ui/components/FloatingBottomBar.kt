@@ -190,6 +190,8 @@ fun FloatingBottomBar(
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val useGlass = LocalLiquidGlassEnabled.current && isGlassSupported()
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val showBarLabels by AppSettings.bottomBarLabels.collectAsStateWithLifecycle()
+    val barScale by AppSettings.bottomBarScale.collectAsStateWithLifecycle()
     // The glass settle is exactly the motion "reduce animation" promises to
     // drop — snapping both the indicator's travel and the glyph's pop to
     // their target leaves the tap itself instant rather than eased.
@@ -354,6 +356,8 @@ fun FloatingBottomBar(
                     glassSpec = glassSpec,
                     selectedTint = adaptiveTint,
                     unselectedTint = adaptiveTint?.copy(alpha = 0.65f),
+                    showLabel = showBarLabels,
+                    barScale = barScale,
                     onClick = { onTabSelected(index) },
                     onActiveTabTap = onActiveTabTap,
                     modifier = Modifier.weight(1f),
@@ -368,6 +372,8 @@ private fun BottomBarItem(
     tab: BottomTab,
     selected: Boolean,
     glassSpec: AnimationSpec<Float>,
+    showLabel: Boolean,
+    barScale: Float,
     onClick: () -> Unit,
     onActiveTabTap: () -> Unit,
     modifier: Modifier = Modifier,
@@ -408,18 +414,28 @@ private fun BottomBarItem(
                 }
                 onClick()
             }
-            .padding(vertical = 10.dp),
+            .padding(vertical = 10.dp * barScale),
     ) {
         Icon(
             imageVector = tab.icon,
             contentDescription = tab.label,
             tint = tint,
             modifier = Modifier
-                .size(TAB_ICON_SIZE)
+                .size(TAB_ICON_SIZE * barScale)
                 .graphicsLayer {
                     scaleX = scale
                     scaleY = scale
                 },
         )
+        if (showLabel) {
+            Spacer(modifier = Modifier.height(TAB_ICON_LABEL_GAP))
+            Text(
+                text = tab.label,
+                style = tabLabelStyle(),
+                color = tint,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }

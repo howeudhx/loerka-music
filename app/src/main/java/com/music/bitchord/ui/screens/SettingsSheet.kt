@@ -268,6 +268,8 @@ fun SettingsScreen(
     val lyricsBlur by AppSettings.lyricsBlur.collectAsStateWithLifecycle()
     val lyricsThaiSpacing by AppSettings.lyricsThaiSpacing.collectAsStateWithLifecycle()
     val lyricsLatinSpacing by AppSettings.lyricsLatinSpacing.collectAsStateWithLifecycle()
+    val bottomBarLabels by AppSettings.bottomBarLabels.collectAsStateWithLifecycle()
+    val bottomBarScale by AppSettings.bottomBarScale.collectAsStateWithLifecycle()
     val scrollMotionBlur by AppSettings.scrollMotionBlur.collectAsStateWithLifecycle()
     val scrollMotionBlurStrength by AppSettings.scrollMotionBlurStrength.collectAsStateWithLifecycle()
     val lyricsLineCount by AppSettings.lyricsLineCount.collectAsStateWithLifecycle()
@@ -1169,6 +1171,37 @@ fun SettingsScreen(
         }
 
         if (shows(SettingsCategory.APPEARANCE)) SearchableSettingsGroup(search, header = stringResource(R.string.appearance)) {
+            val bottomBarLabelsTitle = stringResource(R.string.bottom_bar_labels)
+            row(bottomBarLabelsTitle, "bar", "label", "tab", "navigation", "ชื่อแถบ") {
+                SettingsRow(
+                    icon = SfIcons.Appearance,
+                    title = bottomBarLabelsTitle,
+                    subtitle = stringResource(R.string.bottom_bar_labels_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = bottomBarLabels,
+                            onCheckedChange = AppSettings::setBottomBarLabels,
+                        )
+                    },
+                    onClick = { AppSettings.setBottomBarLabels(!bottomBarLabels) },
+                )
+            }
+            val bottomBarSizeTitle = stringResource(R.string.bottom_bar_size)
+            row(bottomBarSizeTitle, "bar", "size", "height", "thickness", "ขนาดแถบ") {
+                SliderRow(
+                    icon = SfIcons.Appearance,
+                    title = bottomBarSizeTitle,
+                    subtitle = stringResource(R.string.bottom_bar_size_subtitle),
+                    value = stringResource(
+                        R.string.bottom_bar_size_value,
+                        (bottomBarScale * 100).roundToInt(),
+                    ),
+                    sliderValue = bottomBarScale,
+                    onSliderValue = AppSettings::setBottomBarScale,
+                    valueRange = 0.8f..1.5f,
+                    steps = 6,
+                )
+            }
             val themeTitle = stringResource(R.string.theme)
             row(themeTitle, "dark mode", "light mode") {
                 SettingsRow(icon = Icons.Rounded.Brightness4, title = themeTitle)

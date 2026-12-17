@@ -125,6 +125,8 @@ fun GlassNavBar(
     val selectedColor = contentColor
     val unselectedColor = contentColor.copy(alpha = 0.65f)
     val haptics = rememberHaptics()
+    val showBarLabels by AppSettings.bottomBarLabels.collectAsStateWithLifecycle()
+    val barScale by AppSettings.bottomBarScale.collectAsStateWithLifecycle()
 
     // The tab content lambdas below are captured once per contentKey and held
     // until it changes, so a click handler that reached back to this call's
@@ -221,7 +223,7 @@ fun GlassNavBar(
         // inset the ripple.
         sizes = FloatingTabBarDefaults.sizes(
             tabBarContentPadding = PaddingValues(PILL_INSET),
-            tabExpandedContentPadding = PaddingValues(vertical = TAB_VERTICAL_PADDING),
+            tabExpandedContentPadding = PaddingValues(vertical = TAB_VERTICAL_PADDING * barScale),
             // Collapsed, Apple's row is narrower and more spaced: 48pt circles
             // 28pt in from the screen's sides, 14pt apart, centred on the line
             // the expanded bar's middle runs along.
@@ -234,8 +236,8 @@ fun GlassNavBar(
         ),
         // Held too: this is declared `Any?`, so a fresh list every pass is a
         // changed argument by identity and defeats skipping on its own.
-        contentKey = remember(selectedIndex, tabs, contentColor) {
-            listOf(selectedIndex, tabs, contentColor)
+        contentKey = remember(selectedIndex, tabs, contentColor, showBarLabels, barScale) {
+            listOf(selectedIndex, tabs, contentColor, showBarLabels, barScale)
         },
         // Expanded, Search shares the tab pill; collapsed, it is the circle at
         // the end of the row.
@@ -257,10 +259,20 @@ fun GlassNavBar(
                     imageVector = tab.icon,
                     contentDescription = tab.label,
                     tint = tint,
-                    modifier = Modifier.size(TAB_ICON_SIZE),
+                    modifier = Modifier.size(TAB_ICON_SIZE * barScale),
                 )
             }
-            val title = @Composable {}
+            val title = @Composable {
+                if (showBarLabels) {
+                    Text(
+                        text = tab.label,
+                        style = tabLabelStyle(),
+                        color = tint,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
             if (index == standaloneIndex) {
                 // Titled for the expanded bar, where it is the pill's last tab.
                 standaloneTab(key = index, icon = icon, onClick = onClick, title = title)

@@ -1611,4 +1611,9 @@
     <string name="lyrics_spacing_english">영어 가사 줄 간격</string>
     <string name="lyrics_spacing_english_subtitle">기본은 원래 간격이며 낮추면 줄이 가까워집니다.</string>
     <string name="lyrics_spacing_value">%1$d%%</string>
+    <string name="bottom_bar_labels">Show bar labels</string>
+    <string name="bottom_bar_labels_subtitle">Show a name under each tab icon.</string>
+    <string name="bottom_bar_size">Bar size</string>
+    <string name="bottom_bar_size_subtitle">Make the bottom bar taller or more compact.</string>
+    <string name="bottom_bar_size_value">%1$d%%</string>
 </resources>
