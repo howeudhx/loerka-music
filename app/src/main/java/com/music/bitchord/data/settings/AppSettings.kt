@@ -650,8 +650,11 @@ object AppSettings {
     /** Show the tab labels under the bottom-bar icons. */
     val bottomBarLabels = MutableStateFlow(true)
 
-    /** Bottom bar thickness scale, 0.8..1.5 (default 1.0, the 1.6.14 size). */
-    val bottomBarScale = MutableStateFlow(1.0f)
+    /** Bottom bar thickness scale, 0.8..1.5 (default 0.8). */
+    val bottomBarScale = MutableStateFlow(0.8f)
+
+    /** Player (mini player) bar thickness scale, 0.8..1.5 (default 1.1). */
+    val miniPlayerScale = MutableStateFlow(1.1f)
 
     /**
      * The face Thai text in the player and lyrics is set in, and the face Latin
@@ -1270,7 +1273,8 @@ object AppSettings {
         lyricsThaiSpacing.value = prefs.getFloat(KEY_LYRICS_THAI_SPACING, 0f).coerceIn(0f, 1f)
         lyricsLatinSpacing.value = prefs.getFloat(KEY_LYRICS_LATIN_SPACING, 1f).coerceIn(0f, 1f)
         bottomBarLabels.value = prefs.getBoolean(KEY_BOTTOM_BAR_LABELS, true)
-        bottomBarScale.value = prefs.getFloat(KEY_BOTTOM_BAR_SCALE, 1.0f).coerceIn(0.8f, 1.5f)
+        bottomBarScale.value = prefs.getFloat(KEY_BOTTOM_BAR_SCALE, 0.8f).coerceIn(0.8f, 1.5f)
+        miniPlayerScale.value = prefs.getFloat(KEY_MINI_PLAYER_SCALE, 1.1f).coerceIn(0.8f, 1.5f)
         thaiFont.value = prefs.getString(KEY_THAI_FONT, PlayerFontId.NOTO_SANS_THAI)
             ?: PlayerFontId.NOTO_SANS_THAI
         latinFont.value = prefs.getString(KEY_LATIN_FONT, PlayerFontId.THEME)
@@ -1941,6 +1945,12 @@ object AppSettings {
         val clamped = value.coerceIn(0.8f, 1.5f)
         bottomBarScale.value = clamped
         prefs.edit().putFloat(KEY_BOTTOM_BAR_SCALE, clamped).apply()
+    }
+
+    fun setMiniPlayerScale(value: Float) {
+        val clamped = value.coerceIn(0.8f, 1.5f)
+        miniPlayerScale.value = clamped
+        prefs.edit().putFloat(KEY_MINI_PLAYER_SCALE, clamped).apply()
     }
 
     fun setLyricsThaiSpacing(value: Float) {
@@ -2809,6 +2819,7 @@ object AppSettings {
     private const val KEY_LYRICS_LATIN_SPACING = "lyrics_latin_spacing"
     private const val KEY_BOTTOM_BAR_LABELS = "bottom_bar_labels"
     private const val KEY_BOTTOM_BAR_SCALE = "bottom_bar_scale"
+    private const val KEY_MINI_PLAYER_SCALE = "mini_player_scale"
     private const val KEY_GLASS_PERFORMANCE = "glass_performance"
     private const val KEY_PROGRESSIVE_BLUR = "progressive_blur"
     private const val KEY_LYRICS_BLUR = "lyrics_blur"

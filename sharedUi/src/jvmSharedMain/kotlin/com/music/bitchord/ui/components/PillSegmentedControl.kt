@@ -67,8 +67,6 @@ fun PillSegmentedControl(
     disabled: Set<Int> = emptySet(),
     /** Draw the track as liquid glass, like the floating bottom bar. */
     glass: Boolean = false,
-    /** Leave the track transparent so a blur drawn behind it shows through. */
-    transparentTrack: Boolean = false,
 ) {
     if (options.isEmpty()) return
     val haptics = LocalHapticFeedback.current
@@ -86,10 +84,10 @@ fun PillSegmentedControl(
         modifier = modifier
             .fillMaxWidth()
             .then(
-                when {
-                    transparentTrack -> Modifier
-                    glass -> Modifier.glassSurface(TrackShape, trackColor)
-                    else -> Modifier.clip(TrackShape).background(trackColor)
+                if (glass) {
+                    Modifier.glassSurface(TrackShape, trackColor)
+                } else {
+                    Modifier.clip(TrackShape).background(trackColor)
                 },
             ),
     ) {
@@ -208,9 +206,7 @@ private fun Modifier.atX(x: Float): Modifier = layout { measurable, constraints 
     layout(placeable.width, placeable.height) { placeable.place(IntOffset(x.roundToInt(), 0)) }
 }
 
-/** The segmented control track shape, for a blur band behind the track. */
-val PillTrackShape = SquirclePillShape()
-private val TrackShape = PillTrackShape
+private val TrackShape = SquirclePillShape()
 private val PillShape = SquirclePillShape()
 
 /** Apple's tertiary fill: a grey at a quarter on dark and an eighth on light. */

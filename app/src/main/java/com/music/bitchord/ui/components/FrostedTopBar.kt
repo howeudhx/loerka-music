@@ -329,7 +329,7 @@ fun FrostedTopBar(
             ) {
                 if (accessory != null) {
                     Box(Modifier.weight(1f)) {
-                        AccessoryPill(backButtonHazeState, content = accessory)
+                        AccessoryPill(content = accessory)
                     }
                     Spacer(Modifier.width(ACCESSORY_GAP))
                 }
@@ -441,17 +441,21 @@ private fun ActionsRow(modifier: Modifier, content: @Composable () -> Unit) {
 
 /**
  * The bar's accessory — the Search tab's field — as a squircle pill at the
- * height of the controls beside it, with the bar's own material: transparent
- * blur and Liquid Glass when enabled, no solid fill.
+ * height of the controls beside it, in the field's own solid fill.
+ *
+ * Deliberately the same with Liquid Glass on as off: the field is somewhere
+ * to type, and on glass its hint and text took the glass's content colour
+ * over whatever page was scrolling under it. The controls beside it still
+ * follow the glass setting.
  */
 @Composable
-private fun AccessoryPill(hazeState: HazeState?, content: @Composable () -> Unit) {
+private fun AccessoryPill(content: @Composable () -> Unit) {
     val shape = remember { SquirclePillShape() }
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(TOP_CONTROL_SIZE)
-            .then(artworkPageSurface(shape, hazeState)),
+            .glassSurface(shape, MaterialTheme.colorScheme.surfaceVariant),
     ) {
         CompositionLocalProvider(LocalSearchFieldOnSurface provides true, content = content)
     }

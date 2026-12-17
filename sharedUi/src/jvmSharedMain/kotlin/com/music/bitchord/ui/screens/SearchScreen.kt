@@ -308,7 +308,6 @@ fun SearchScreen(
                 )
             }
         }
-
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth().scrollMotionBlur(listState),

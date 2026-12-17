@@ -227,30 +227,6 @@ fun Modifier.liquidGlassRim(shape: CornerBasedShape): Modifier {
 }
 
 /**
- * Blurs the app backdrop inside [shape] with nothing drawn over it: no tint,
- * rim, shadow or lens. The transparent blur used behind floating rows that
- * should not read as Liquid Glass.
- */
-@Composable
-fun Modifier.backdropBlur(shape: CornerBasedShape): Modifier {
-    if (!isGlassSupported()) return this
-    val glassPerformance by AppSettings.glassPerformance.collectAsStateWithLifecycle()
-    val backdrop = LocalAppBackdrop.current
-    val density = LocalDensity.current
-    val resolutionScale =
-        if (glassPerformance) GLASS_PERFORMANCE_RESOLUTION_SCALE else GLASS_RESOLUTION_SCALE
-    val blurPx = with(density) { BLUR_RADIUS_DP.dp.toPx() } * resolutionScale
-    return drawBackdrop(
-        backdrop = backdrop,
-        shape = { shape },
-        effects = { blur(blurPx) },
-        highlight = null,
-        shadow = null,
-        backdropScale = resolutionScale,
-    )
-}
-
-/**
  * Renders this composable as a liquid glass surface sampling [LocalAppBackdrop]:
  * vibrancy, blur and lens refraction, then a theme-adaptive surface tint (light
  * glass on light theme, dark on dark). Returns the receiver unchanged on devices

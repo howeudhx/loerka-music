@@ -1753,4 +1753,6 @@
     <string name="bottom_bar_size">ขนาดแถบ</string>
     <string name="bottom_bar_size_subtitle">ปรับความหนาของแถบด้านล่างให้ใหญ่ขึ้นหรือเล็กลง</string>
     <string name="bottom_bar_size_value">%1$d%%</string>
+    <string name="player_bar_size">ขนาดแถบเพลเยอร์</string>
+    <string name="player_bar_size_subtitle">ปรับความหนาของแถบ Player ให้ใหญ่ขึ้นหรือเล็กลง</string>
 </resources>

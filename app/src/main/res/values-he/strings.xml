@@ -1779,4 +1779,6 @@
     <string name="bottom_bar_size">Bar size</string>
     <string name="bottom_bar_size_subtitle">Make the bottom bar taller or more compact.</string>
     <string name="bottom_bar_size_value">%1$d%%</string>
+    <string name="player_bar_size">Player bar size</string>
+    <string name="player_bar_size_subtitle">Make the player bar taller or more compact.</string>
 </resources>
